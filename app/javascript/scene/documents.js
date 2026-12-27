@@ -1,8 +1,9 @@
 // Draws the quote and its yellow copy onto canvases, which become the paper's surface.
+export const SCREEN = { width: 720, height: 1536 }
 export const PAGE = { width: 1024, height: 1344, firstRow: 430, rowGap: 130, stamp: [630, 1185] }
 
-const ink = "#12141a"
-const soft = "#52576a"
+const ink = "#0e1a2f"
+const soft = "#4d5870"
 const display = (size) => `800 ${size}px "Bricolage Grotesque", sans-serif`
 const body = (size, weight = 400) => `${weight} ${size}px "IBM Plex Sans", sans-serif`
 
@@ -21,7 +22,7 @@ function text(c, value, x, y, font, color = ink, align = "left", max = 900) {
 
 function rule(c, y, color, weight = 3) {
   c.fillStyle = color
-  c.fillRect(70, y, 884, weight)
+  c.fillRect(70, y, c.canvas.width - 140, weight)
 }
 
 function mark(c, [x, y], words, detail, colour) {
@@ -47,31 +48,69 @@ function head(c, data, title, detail) {
   rule(c, 325, ink, 5)
 }
 
-// `landed` is how many parts have reached the page; each brings its line with it.
-export function drawQuote(c, data, landed, stamped) {
+export function drawQuote(c, data, stamped) {
   c.fillStyle = "#ffffff"
   c.fillRect(0, 0, PAGE.width, PAGE.height)
   head(c, data, `Quote ${data.reference}`, data.date)
 
   data.lines.forEach(([description, amount], index) => {
     const y = PAGE.firstRow + index * PAGE.rowGap
-    if (index < landed) {
-      text(c, description, 235, y + 14, body(38), ink, "left", 500)
-      text(c, money(amount, data.symbol), 954, y + 14, body(38, 600), ink, "right")
-    }
-    rule(c, y + 62, "#dfddd4")
+    text(c, description, 70, y + 14, body(38), ink, "left", 660)
+    text(c, money(amount, data.symbol), 954, y + 14, body(38, 600), ink, "right")
+    rule(c, y + 62, "#dde2ea")
   })
 
-  const complete = landed >= data.lines.length
-  const running = data.lines.slice(0, landed).reduce((sum, [, amount]) => sum + amount, 0)
-  if (complete && data.tax) {
+  if (data.tax) {
     text(c, data.tax[0], 70, 950, body(36), soft)
     text(c, money(data.tax[1], data.symbol), 954, 950, body(36), soft, "right")
   }
   rule(c, 985, ink, 5)
   text(c, "Total", 70, 1070, display(56))
-  text(c, money(complete ? data.total : running, data.symbol), 954, 1070, display(76), ink, "right")
+  text(c, money(data.total, data.symbol), 954, 1070, display(76), ink, "right")
   if (stamped) mark(c, PAGE.stamp, "Accepted", data.accepted, "#b42318")
+}
+
+function box(c, x, y, width, height, radius, fill, stroke) {
+  c.beginPath()
+  c.roundRect(x, y, width, height, radius)
+  c.fillStyle = fill
+  c.fill()
+  if (!stroke) return
+  c.strokeStyle = stroke
+  c.lineWidth = 3
+  c.stroke()
+}
+
+function field(c, label, value, y) {
+  text(c, label, 48, y, body(28, 600))
+  box(c, 48, y + 18, 624, 88, 20, "#ffffff", "#dde2ea")
+  text(c, value, 76, y + 74, body(34), ink, "left", 560)
+}
+
+// The quote being written, as the app shows it on a phone.
+export function drawScreen(c, data) {
+  c.fillStyle = "#f4f6f9"
+  c.fillRect(0, 0, SCREEN.width, SCREEN.height)
+  text(c, "9:41", 60, 70, body(32, 600))
+  box(c, 610, 46, 62, 28, 8, ink)
+  text(c, "New quote", 48, 190, display(72))
+  field(c, "Customer", data.customer, 260)
+  field(c, "Job", "Kitchen tap and pipework", 420)
+
+  text(c, "Lines", 48, 610, display(44))
+  data.lines.forEach(([description, amount], index) => {
+    const y = 640 + index * 128
+    box(c, 48, y, 624, 112, 20, "#ffffff")
+    text(c, description, 76, y + 48, body(30, 600), ink, "left", 560)
+    text(c, money(amount, data.symbol), 644, y + 90, body(30), soft, "right")
+  })
+
+  box(c, 0, 1300, SCREEN.width, 236, 0, "#ffffff")
+  rule(c, 1300, "#dde2ea")
+  text(c, "Total", 48, 1365, body(30), soft)
+  text(c, money(data.total, data.symbol), 48, 1430, display(58))
+  box(c, 396, 1346, 276, 100, 24, "#2563eb")
+  text(c, "Send quote", 534, 1408, body(34, 600), "#ffffff", "center")
 }
 
 export function drawInvoice(c, data, paid) {

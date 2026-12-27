@@ -1,6 +1,5 @@
 # What the 3D scene writes on its paper.
 module SceneHelper
-  # Matches the four parts: tap, pipe, valve and float.
   def sample_scene
     lines = [ [ "Kitchen mixer tap, fitted", 186_00 ], [ "New copper pipe run", 64_00 ],
               [ "Isolating valve", 48_50 ], [ "Cistern float valve", 37_50 ] ]

@@ -1,4 +1,4 @@
-<% content_for :theme_colour, "#ffc21a" %>
+<% content_for :theme_colour, "#0e1a2f" %>
 <% content_for :full do %>
   <div class="story" data-controller="story" data-story-data-value="<%= sample_scene.to_json %>">
     <div class="stage" aria-hidden="true">
@@ -15,17 +15,17 @@
           <h1 class="text-[2.75rem] sm:text-6xl">Quotes your customers can say yes to.</h1>
           <p class="mt-4 max-w-sm text-lg">Write it on your phone, send a link, and their yes becomes your invoice.</p>
           <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <%= button_to current_business ? "Open your demo" : "Try the demo", demo_path, class: "btn btn-primary" %>
+            <%= button_to current_business ? "Open your demo" : "Try the demo", demo_path, class: "btn btn-accent" %>
             <p class="font-semibold">No account needed.</p>
           </div>
         </div>
-        <%= image_tag "scene/step-1.webp", class: "still", alt: "A chrome tap, a copper pipe, a brass valve and a copper float", loading: "lazy", width: 900, height: 900 %>
+        <%= image_tag "scene/step-1.webp", class: "still", alt: "A phone showing a new quote with four priced lines", loading: "lazy", width: 900, height: 900 %>
       </section>
 
       <section class="chapter">
         <%= image_tag "scene/step-2.webp", class: "still", alt: "A quote listing each part with its price", loading: "lazy", width: 900, height: 900 %>
         <div>
-          <h2>Every part becomes a line</h2>
+          <h2>Written on your phone</h2>
           <p class="mt-2">List the parts and the work while you are still in the kitchen. Tax and totals add up as you type, to the exact penny.</p>
         </div>
       </section>
@@ -52,7 +52,7 @@
     <div>
       <h2 id="more" class="text-4xl sm:text-5xl">Try it with a plumber's books</h2>
       <p class="mt-4 text-lg text-ink-soft">The demo comes with customers, quotes and an overdue invoice. Change anything. It is yours alone.</p>
-      <%= button_to current_business ? "Back to your demo" : "Start your demo", demo_path, class: "btn btn-sun mt-6" %>
+      <%= button_to current_business ? "Back to your demo" : "Start your demo", demo_path, class: "btn btn-accent mt-6" %>
     </div>
     <ul class="ruled border-y border-line">
       <% [ [ "file-text", "PDF quotes and invoices", "A4 or Letter, to match the currency." ],
@@ -60,7 +60,7 @@
            [ "settings", "Your money and tax", "Pounds, euros or dollars, with your tax name and rates." ],
            [ "lock", "Locked once accepted", "The database itself refuses any change." ] ].each do |name, term, detail| %>
         <li class="flex gap-4 py-5">
-          <span class="h-fit rounded-full bg-sun p-2.5"><%= icon name, class: "size-6" %></span>
+          <span class="h-fit rounded-full bg-accent-soft p-2.5 text-accent"><%= icon name, class: "size-6" %></span>
           <div><h3><%= term %></h3><p class="text-ink-soft"><%= detail %></p></div>
         </li>
       <% end %>
