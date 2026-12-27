@@ -26,12 +26,14 @@ const shots = [
 for (const [name, width, height, ratio, progress, framing] of shots) {
   await page.setViewport({ width, height, deviceScaleFactor: ratio })
   const url = await page.evaluate(async (width, height, progress, framing) => {
-    const { createScene } = await import("scene/quote_scene")
+    const { createScene, measure } = await import("scene/quote_scene")
     const data = JSON.parse(document.querySelector("[data-controller=story]").dataset.storyDataValue)
     const canvas = document.createElement("canvas")
     canvas.style.cssText = `position:fixed;left:0;top:0;width:${width}px;height:${height}px`
     document.body.append(canvas)
-    const scene = await createScene(canvas, data, { framing })
+    // The tall picture leaves the same room for the headline as the live scene.
+    const safe = measure([...document.querySelectorAll(".chapter")])
+    const scene = await createScene(canvas, data, { framing, safe })
     scene.set(progress)
     const url = canvas.toDataURL("image/webp", 0.86)
     scene.dispose()

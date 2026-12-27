@@ -122,15 +122,54 @@
   .stage { background: radial-gradient(60% 50% at 50% 70%, rgb(70 110 190 / 0.35), transparent 70%); }
   @media (min-aspect-ratio: 21/20) { .stage { background-position: 0 0; background-image: radial-gradient(45% 65% at 71% 50%, rgb(70 110 190 / 0.35), transparent 70%); } }
   .stage canvas, .stage picture, .stage picture img { @apply absolute inset-0 h-full w-full object-cover; }
+  .stage picture img { object-position: center bottom; }
   .stage canvas { opacity: 0; transition: opacity 600ms; touch-action: pan-y; cursor: grab; }
   .stage canvas:active { cursor: grabbing; }
   [data-scene-state="ready"] .stage canvas { opacity: 1; }
   [data-scene-state="ready"] .stage picture { visibility: hidden; transition: visibility 0s 600ms; }
   .chapters { margin-top: -100svh; pointer-events: none; }
-  .chapter { @apply flex min-h-[100svh] flex-col justify-end px-3 pb-6 sm:px-6 lg:justify-center; }
-  .chapter > div { @apply w-full max-w-md rounded-panel bg-paper/95 p-5 shadow-panel sm:p-7 lg:ml-[max(1rem,6vw)]; pointer-events: auto; }
-  .chapter:first-child { @apply justify-between pt-20 lg:justify-center lg:pt-0; }
-  .chapter:first-child > div { @apply bg-transparent p-2 text-white shadow-none lg:p-0; }
+  .chapter { @apply flex min-h-[100svh] flex-col justify-end px-3 pb-6 sm:px-6; }
+  .chapter > div { @apply w-full max-w-md rounded-panel bg-paper/95 p-5 shadow-panel sm:p-7; pointer-events: auto; }
+  .chapter h1 { font-size: clamp(2.25rem, 11vw, 2.75rem); }
+  .chapter:first-child { @apply justify-start pt-20; }
+  .chapter:first-child > div { @apply bg-transparent p-2 text-white shadow-none; }
+
+  /* Narrow screens: the text never scrolls across the 3D. Each card stays in
+     one place at the bottom and changes as the story moves on. */
+  @media (max-aspect-ratio: 21/20) {
+    .chapter > div { @apply mx-auto; }
+    .chapter:not(:first-child) > div { @apply bg-paper; }
+    .story[data-live] .chapter:not(:first-child) > div {
+      position: fixed;
+      inset-inline: 0.75rem;
+      bottom: calc(0.75rem + env(safe-area-inset-bottom));
+      width: auto;
+      opacity: 0;
+      translate: 0 1rem;
+      transform: translateY(calc(var(--past, 0) * -1px));
+      transition: opacity 250ms, translate 250ms;
+      pointer-events: none;
+    }
+    .story[data-live] .chapter:not(:first-child)[data-active] > div { opacity: 1; translate: 0 0; pointer-events: auto; }
+    .story[data-live] .chapter:first-child > div { opacity: var(--intro, 1); }
+  }
+
+  /* Wide screens: text on the left, the 3D on the right. */
+  @media (min-aspect-ratio: 21/20) {
+    .chapter { @apply justify-center py-6; }
+    .chapter > div { width: min(28rem, 42vw); margin-left: max(0.25rem, 4vw); }
+    .chapter h1 { font-size: clamp(2rem, min(5vw, 9vh), 3.75rem); }
+    .chapter:first-child { @apply justify-center; }
+    .chapter:first-child > div { @apply p-0; }
+  }
+
+  /* A phone on its side. */
+  @media (min-aspect-ratio: 21/20) and (max-height: 500px) {
+    .chapter:first-child { @apply pt-16 pb-3; }
+    .chapter .lead { @apply mt-2 text-base; }
+    .chapter > div { @apply p-4; }
+    .chapter:first-child > div { @apply p-0; }
+  }
 }
 
 /* Without motion there is no 3D: each chapter shows its own still picture. */
@@ -140,6 +179,16 @@
   .chapters { margin-top: 0; }
   .chapter, .chapter:first-child { @apply min-h-0 justify-start gap-4 py-8; }
   .still { display: block; @apply mx-auto w-full max-w-xl rounded-panel; }
-  .chapter > div { @apply mx-auto lg:ml-auto; }
+  .chapter > div { width: 100%; @apply mx-auto; }
+  .chapter:first-child { padding-top: 5rem; }
+}
+
+/* The same still layout if the 3D cannot start. */
+[data-scene-state="still"] {
+  .stage { display: none; }
+  .chapters { margin-top: 0; }
+  .chapter, .chapter:first-child { @apply min-h-0 justify-start gap-4 py-8; }
+  .still { display: block; @apply mx-auto w-full max-w-xl rounded-panel; }
+  .chapter > div { width: 100%; @apply mx-auto; }
   .chapter:first-child { padding-top: 5rem; }
 }

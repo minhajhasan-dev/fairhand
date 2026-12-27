@@ -34,3 +34,8 @@
 ## Motion and 3D
 
 3D appears on the landing page and when a customer accepts. Working screens stay flat and quick. With reduced motion, still pictures replace it.
+
+On the landing page, text never scrolls across the 3D:
+
+- **Wide screens** (at least 21:20): text in a left column, the 3D on the right.
+- **Narrow screens:** each card stays in one slot at the bottom and changes with the scroll. The scene measures the text and fits itself into the space left.

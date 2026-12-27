@@ -10,10 +10,10 @@
     </div>
 
     <div class="chapters">
-      <section class="chapter">
+      <section class="chapter" data-story-target="chapter">
         <div>
-          <h1 class="text-[2.75rem] sm:text-6xl">Quotes your customers can say yes to.</h1>
-          <p class="mt-4 max-w-sm text-lg">Write it on your phone, send a link, and their yes becomes your invoice.</p>
+          <h1>Quotes your customers can say yes to.</h1>
+          <p class="lead mt-4 max-w-sm text-lg">Write it on your phone, send a link, and their yes becomes your invoice.</p>
           <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
             <%= button_to current_business ? "Open your demo" : "Try the demo", demo_path, class: "btn btn-accent" %>
             <p class="font-semibold">No account needed.</p>
@@ -22,7 +22,7 @@
         <%= image_tag "scene/step-1.webp", class: "still", alt: "A phone showing a new quote with four priced lines", loading: "lazy", width: 900, height: 900 %>
       </section>
 
-      <section class="chapter">
+      <section class="chapter" data-story-target="chapter">
         <%= image_tag "scene/step-2.webp", class: "still", alt: "A quote listing each part with its price", loading: "lazy", width: 900, height: 900 %>
         <div>
           <h2>Written on your phone</h2>
@@ -30,7 +30,7 @@
         </div>
       </section>
 
-      <section class="chapter">
+      <section class="chapter" data-story-target="chapter">
         <%= image_tag "scene/step-3.webp", class: "still", alt: "The quote stamped as accepted", loading: "lazy", width: 900, height: 900 %>
         <div>
           <h2>Your customer says yes</h2>
@@ -38,7 +38,7 @@
         </div>
       </section>
 
-      <section class="chapter">
+      <section class="chapter" data-story-target="chapter">
         <%= image_tag "scene/step-4.webp", class: "still", alt: "A yellow invoice copy of the quote, stamped as paid", loading: "lazy", width: 900, height: 900 %>
         <div>
           <h2>The copy is your invoice</h2>

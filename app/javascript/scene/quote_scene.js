@@ -31,8 +31,18 @@ function page(draw, size = PAGE) {
   }
 }
 
+// The room the landing page's text takes on a narrow screen, in CSS pixels.
+export function measure(chapters) {
+  const [first, ...rest] = chapters
+  const card = (chapter) => chapter.querySelector(":scope > div")
+  return {
+    intro: card(first).getBoundingClientRect().bottom - first.getBoundingClientRect().top,
+    cards: Math.max(...rest.map((chapter) => card(chapter).offsetHeight)) + 12
+  }
+}
+
 // `framing` is "story" for the landing page, where text shares the screen, or "centre".
-export async function createScene(canvas, data, { framing = "story" } = {}) {
+export async function createScene(canvas, data, { framing = "story", safe = { intro: 0, cards: 0 } } = {}) {
   await Promise.all([
     document.fonts.load('800 40px "Bricolage Grotesque"'),
     document.fonts.load('400 30px "IBM Plex Sans"'),
@@ -115,22 +125,39 @@ export async function createScene(canvas, data, { framing = "story" } = {}) {
   let width = 1
   let height = 1
 
+  // Where the subject goes on a narrow screen: the phone below the headline,
+  // then the paper above the card that holds the text.
+  function stacked(later) {
+    const area = (top, bottom, least) => {
+      const from = Math.min(top, bottom - least * height)
+      return [(from + bottom) / 2 / height, (bottom - from) / height]
+    }
+    const [y0, h0] = area(safe.intro + 12, height * 1.08, 0.36)
+    const [y1, h1] = area(16, height - safe.cards - 16, 0.4)
+    return [mix(y0, y1, later), mix(h0, h1, later)]
+  }
+
   // Keeps the subject in the part of the screen the text leaves free.
   function frame(p) {
-    const wide = width / height > 1.05
+    const split = width / height >= 1.05
     const later = between(p, 0, 0.8)
+    // Room for the copy as it comes out below the quote.
+    const out = between(p, 2, 3)
     let cx = 0.5, cy = 0.5, fw = 0.92, fh = 0.92
     let boxW = mix(3, 3.5, later), boxH = mix(5.1, 4.5, later)
 
-    if (framing === "story" && wide) {
+    if (framing === "centre") {
+      boxH += out * 1.4
+      cy -= out * 0.08
+    } else if (split) {
       cx = 0.71; fw = 0.48; fh = mix(0.9, 0.8, later)
-    } else if (framing === "story") {
-      cy = mix(0.81, 0.33, later); fh = mix(0.57, 0.55, later); fw = 0.92
+      boxH += out * 0.9
+      boxW += out * 0.5
+    } else {
+      [cy, fh] = stacked(later)
+      boxH += out * 1.5
+      boxW += out * 1.1
     }
-    // Room for the copy as it comes out below the quote.
-    const out = between(p, 2, 3)
-    boxH += out * (framing === "centre" ? 1.4 : 0.6)
-    cy -= out * (framing === "centre" ? 0.08 : 0.03)
 
     const tan = Math.tan(T.MathUtils.degToRad(camera.fov / 2))
     const distance = Math.max(boxH / (2 * tan * fh), boxW / (2 * tan * camera.aspect * fw))
@@ -156,7 +183,7 @@ export async function createScene(canvas, data, { framing = "story" } = {}) {
 
     const fitted = PHONE.screenWidth / W
     quote.visible = p > 0.08
-    paper.opacity = between(p, 0.08, 0.3)
+    paper.opacity = between(p, 0.08, 0.17)
     shade.visible = p > 0.3
     quote.scale.setScalar(mix(fitted, 1, lift))
     quote.position.set(peel * -0.5, peel * 0.75, mix(PHONE.depth / 2 + 0.02, 0, lift) + Math.sin(lift * Math.PI) * 0.8 + peel * -1.1)
@@ -189,7 +216,8 @@ export async function createScene(canvas, data, { framing = "story" } = {}) {
     renderer.render(scene, camera)
   }
 
-  function resize() {
+  function resize(room = safe) {
+    safe = room
     const box = canvas.getBoundingClientRect()
     width = Math.max(1, Math.round(box.width))
     height = Math.max(1, Math.round(box.height))

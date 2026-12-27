@@ -1,15 +1,26 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Drives the 3D scene from the scroll position. The page reads fine without it:
-// still pictures show first, and stay if motion is reduced or WebGL is missing.
+const clamp = (x) => Math.min(1, Math.max(0, x))
+
+// Drives the landing page from the scroll position: which text shows on a narrow
+// screen, and the 3D scene behind it. The page reads fine without either. Still
+// pictures show first, and take over if motion is reduced or WebGL is missing.
 export default class extends Controller {
-  static targets = ["canvas"]
+  static targets = ["canvas", "chapter"]
   static values = { data: Object }
 
   connect() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
     this.gone = false
+    this.visible = true
+    this.listeners = new AbortController()
+    const { signal } = this.listeners
+    addEventListener("scroll", () => this.follow(), { passive: true, signal })
+    addEventListener("resize", () => this.refit(), { signal })
+    this.element.dataset.live = ""
+    this.follow()
+
     const start = () => this.start()
     const idle = window.requestIdleCallback || ((work) => setTimeout(work, 200))
     this.begin = () => idle(start, { timeout: 1500 })
@@ -24,29 +35,29 @@ export default class extends Controller {
     this.listeners?.abort()
     this.observer?.disconnect()
     this.scene?.dispose()
+    this.scene = null
     delete this.element.dataset.sceneState
+    delete this.element.dataset.live
   }
 
   async start() {
     try {
-      const { createScene } = await import("scene/quote_scene")
+      const { createScene, measure } = await import("scene/quote_scene")
       if (this.gone) return
-      this.scene = await createScene(this.canvasTarget, this.dataValue)
+      this.measure = () => measure(this.chapterTargets)
+      this.scene = await createScene(this.canvasTarget, this.dataValue, { safe: this.measure() })
     } catch (error) {
-      // The still picture stays.
       console.warn("3D scene unavailable", error)
+      this.listeners.abort()
+      delete this.element.dataset.live
+      this.element.dataset.sceneState = "still"
       return
     }
 
     this.shown = this.wanted()
     this.spin = 0
     this.began = performance.now()
-    this.visible = true
-    this.listeners = new AbortController()
     const { signal } = this.listeners
-
-    addEventListener("scroll", () => this.wake(), { passive: true, signal })
-    addEventListener("resize", () => { this.scene.resize(); this.wake() }, { signal })
     this.canvasTarget.addEventListener("pointerdown", (event) => this.grab(event), { signal })
     this.canvasTarget.addEventListener("pointermove", (event) => this.drag(event), { signal })
     addEventListener("pointerup", () => (this.held = null), { signal })
@@ -57,11 +68,33 @@ export default class extends Controller {
     this.wake()
   }
 
+  // How many chapters have scrolled past, from 0 to 3.
+  scrolled() {
+    return this.chapterTargets.slice(0, -1).reduce((total, chapter) => {
+      const box = chapter.getBoundingClientRect()
+      return total + clamp(-box.top / box.height)
+    }, 0)
+  }
+
   // Each chapter holds still for a moment, with the change between.
   wanted() {
-    const raw = Math.min(3, Math.max(0, -this.element.getBoundingClientRect().top / innerHeight))
+    const raw = this.scrolled()
     const chapter = Math.floor(raw)
-    return chapter + Math.min(1, Math.max(0, (raw - chapter - 0.12) / 0.76))
+    return chapter + clamp((raw - chapter - 0.12) / 0.76)
+  }
+
+  follow() {
+    const current = Math.round(this.wanted())
+    this.chapterTargets.forEach((chapter, index) => chapter.toggleAttribute("data-active", index === current))
+    // The headline fades as it leaves, and the last card leaves with the story.
+    this.element.style.setProperty("--intro", clamp(1 - this.scrolled() * 4))
+    this.element.style.setProperty("--past", Math.max(0, innerHeight - this.element.getBoundingClientRect().bottom))
+    this.wake()
+  }
+
+  refit() {
+    this.scene?.resize(this.measure())
+    this.follow()
   }
 
   grab(event) {
@@ -77,7 +110,7 @@ export default class extends Controller {
   }
 
   wake() {
-    if (!this.frame && this.visible) this.frame = requestAnimationFrame((now) => this.tick(now))
+    if (this.scene && !this.frame && this.visible) this.frame = requestAnimationFrame((now) => this.tick(now))
   }
 
   tick(now) {
