@@ -1,6 +1,6 @@
 # Design
 
-**Idea:** bright trade-counter yellow, near-black ink and white paper. The landing page shows real parts turning into priced lines.
+**Idea:** deep navy, white paper and one clear blue. The landing page shows the product itself: a phone, the quote that lifts off it, a stamp and the invoice copy.
 
 ## Colour (`app/assets/tailwind/application.css`)
 
@@ -9,12 +9,12 @@
 | `ink` | Text, main buttons, the dark summary panel |
 | `ink-soft` | Secondary text |
 | `paper` / `surface` / `line` | Panels, the page behind them, rules |
-| `sun` / `sun-soft` | The brand. Landing page, the one button that moves a job on, the current tab |
+| `accent` / `accent-soft` | The brand blue. The one button that moves a job on, the current tab, link underlines |
 | `duplicate` | Invoices, like the yellow copy on a paper pad |
 | `stamp` | Overdue, declined, errors and the accepted stamp |
 | `paid` | Paid, only |
 
-Yellow is a background, never a text colour on white: it fails contrast.
+`ink` is also the landing page's background. Blue text on navy fails contrast, so text there is white.
 
 ## Type
 
@@ -23,7 +23,7 @@ Yellow is a background, never a text colour on white: it fails contrast.
 
 ## Parts
 
-- Buttons: `.btn-sun` for the step that moves a job on (one per screen), `.btn-primary`, `.btn-quiet`, `.btn-danger`.
+- Buttons: `.btn-accent` for the step that moves a job on (one per screen), `.btn-primary`, `.btn-quiet`, `.btn-danger`.
 - `.panel` holds forms and lists. `.sheet` is a document: square corners and a tear-off edge.
 - `.row` is one record in a list. On wide screens invoices line up as a table.
 - `.tag-*` shows a status in words, never by colour alone.

@@ -12,7 +12,7 @@
 
 <% if @quote.accepted? && params[:stamped] %>
   <%# Plays once, then the document below is the record. %>
-  <div hidden aria-hidden="true" class="mb-4 overflow-hidden rounded-panel bg-sun" data-controller="celebrate" data-celebrate-data-value="<%= quote_scene(@quote).to_json %>">
+  <div hidden aria-hidden="true" class="mb-4 overflow-hidden rounded-panel bg-ink" data-controller="celebrate" data-celebrate-data-value="<%= quote_scene(@quote).to_json %>">
     <canvas data-celebrate-target="canvas" class="block h-[62svh] max-h-136 w-full"></canvas>
   </div>
 <% end %>
@@ -43,7 +43,7 @@
       <%= text_field_tag :accepted_name, params[:accepted_name], class: "input", required: true, maxlength: 80, autocomplete: "name" %>
       <p class="hint">Kept with the quote, to record who accepted it.</p>
     </div>
-    <%= submit_tag "Accept quote", class: "btn btn-sun w-full" %>
+    <%= submit_tag "Accept quote", class: "btn btn-accent w-full" %>
   <% end %>
   <%= button_to "Decline", decline_public_quote_path(@quote.public_token), params: { version: @quote.lock_version }, class: "link mt-2 min-h-11 cursor-pointer", form: { data: { turbo_confirm: "Decline this quote?" } } %>
 <% end %>

@@ -6,13 +6,13 @@
     <h1>Overview</h1>
     <p class="hint mt-2"><%= current_business.name %>, <%= day current_business.today %></p>
   </div>
-  <%= link_to new_quote_path, class: "btn btn-sun w-full sm:w-auto" do %><%= icon "plus" %>New quote<% end %>
+  <%= link_to new_quote_path, class: "btn btn-accent w-full sm:w-auto" do %><%= icon "plus" %>New quote<% end %>
 </div>
 
 <section aria-label="Money" class="grid gap-3 sm:grid-cols-[1.4fr_1fr_1fr]">
   <%= link_to invoices_path, class: "rounded-panel bg-ink p-5 text-white no-underline sm:p-6" do %>
     <span class="block text-sm font-semibold">Owed to you</span>
-    <span class="mt-1 block font-display text-4xl font-extrabold text-sun sm:text-5xl"><%= totals_by_currency @unpaid %></span>
+    <span class="mt-1 block font-display text-4xl font-extrabold text-white sm:text-5xl"><%= totals_by_currency @unpaid %></span>
     <span class="mt-1 block text-sm"><%= pluralize @unpaid.size, "unpaid invoice" %></span>
   <% end %>
   <%= link_to invoices_path, class: "panel block no-underline" do %>

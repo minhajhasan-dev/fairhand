@@ -1,5 +1,5 @@
 <header class="<%= app ? "px-4 pt-4 sm:px-6 lg:fixed lg:left-0 lg:top-0 lg:z-40 lg:p-6" : "absolute inset-x-0 top-0 z-20 px-4 pt-4 sm:px-6" %> <%= "static! mx-auto w-full max-w-3xl" if !app && !content_for?(:full) %>">
-  <%= link_to root_path, class: "inline-flex items-center gap-2 font-display text-2xl font-extrabold no-underline" do %>
+  <%= link_to root_path, class: "inline-flex items-center gap-2 font-display text-2xl font-extrabold no-underline #{"on-dark text-white" if content_for?(:full)}" do %>
     <img src="/icon.svg" alt="" width="32" height="32" class="rounded-lg">Fairhand
   <% end %>
 </header>

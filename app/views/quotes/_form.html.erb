@@ -35,7 +35,7 @@
 
   <div class="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 -mx-4 mt-3 flex items-center justify-between gap-3 border-t-2 border-ink bg-paper px-4 py-3 sm:mx-0 sm:rounded-panel sm:border-2 lg:bottom-4">
     <p>Total<span class="block font-display text-2xl font-bold" data-quote-lines-target="total" aria-live="polite"><%= money quote.totals.total, quote.currency || current_business.currency if quote.line_items.all? { |l| l.quantity && l.unit_price } %></span></p>
-    <%= f.submit "Save quote", class: "btn btn-sun" %>
+    <%= f.submit "Save quote", class: "btn btn-accent" %>
   </div>
 <% end %>
 

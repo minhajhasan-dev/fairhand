@@ -5,7 +5,7 @@
 </div>
 
 <% if @quote.draft? %>
-  <%= button_to "Send to customer", deliver_quote_path(@quote), class: "btn btn-sun w-full", form_class: "mb-4" %>
+  <%= button_to "Send to customer", deliver_quote_path(@quote), class: "btn btn-accent w-full", form_class: "mb-4" %>
 <% elsif @quote.sent? && !@quote.expired? %>
   <% url = public_quote_url(@quote.public_token) %>
   <div class="callout mb-4" data-controller="share" data-share-url-value="<%= url %>" data-share-title-value="Quote <%= @quote.reference %> from <%= current_business.name %>">

@@ -1,7 +1,7 @@
 <% content_for :title, "Quotes" %>
 <div class="mb-5 flex items-center justify-between gap-3">
   <h1>Quotes</h1>
-  <%= link_to new_quote_path, class: "btn btn-sun" do %><%= icon "plus" %>New quote<% end %>
+  <%= link_to new_quote_path, class: "btn btn-accent" do %><%= icon "plus" %>New quote<% end %>
 </div>
 
 <% if @quotes.any? %>

@@ -1,7 +1,7 @@
 <% content_for :title, "Customers" %>
 <div class="mb-5 flex items-center justify-between gap-3">
   <h1>Customers</h1>
-  <%= link_to new_customer_path, class: "btn btn-sun" do %><%= icon "plus" %>Add customer<% end %>
+  <%= link_to new_customer_path, class: "btn btn-accent" do %><%= icon "plus" %>Add customer<% end %>
 </div>
 
 <% if @customers.any? %>
@@ -10,7 +10,7 @@
       <li>
         <%= link_to edit_customer_path(customer), class: "row" do %>
           <span class="flex min-w-0 items-center gap-3">
-            <span aria-hidden="true" class="grid size-11 shrink-0 place-items-center rounded-full bg-sun-soft font-display text-lg font-bold"><%= customer.name.delete_prefix("The ").first %></span>
+            <span aria-hidden="true" class="grid size-11 shrink-0 place-items-center rounded-full bg-accent-soft font-display text-lg font-bold"><%= customer.name.delete_prefix("The ").first %></span>
             <span class="min-w-0">
               <span class="row-title block font-semibold"><%= customer.name %></span>
               <span class="hint block"><%= customer.address.to_s.lines.first&.strip.presence || customer.phone.presence || customer.email %></span>
