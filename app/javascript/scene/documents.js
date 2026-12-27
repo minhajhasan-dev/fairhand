@@ -1,5 +1,5 @@
 // Draws the quote and its yellow copy onto canvases, which become the paper's surface.
-export const SCREEN = { width: 720, height: 1536 }
+export const SCREEN = { width: 720, height: 1564 }
 export const PAGE = { width: 1024, height: 1344, firstRow: 430, rowGap: 130, stamp: [630, 1185] }
 
 const ink = "#0e1a2f"
@@ -88,11 +88,28 @@ function field(c, label, value, y) {
 }
 
 // The quote being written, as the app shows it on a phone.
+// The time on the left of the island; signal, Wi-Fi and battery on the right.
+function statusBar(c) {
+  text(c, "9:41", 108, 73, body(34, 600), ink, "center")
+  for (let bar = 0; bar < 4; bar++) box(c, 520 + bar * 12, 67 - bar * 6, 8, 8 + bar * 6, 2, ink)
+  c.strokeStyle = ink
+  c.lineCap = "round"
+  c.lineWidth = 6
+  for (const radius of [7, 17]) {
+    c.beginPath()
+    c.arc(592, 72, radius, Math.PI * 1.27, Math.PI * 1.73)
+    c.stroke()
+  }
+  c.lineWidth = 2
+  c.strokeRect(623, 48, 50, 26)
+  box(c, 627, 52, 40, 18, 3, ink)
+  box(c, 675, 55, 5, 12, 2, ink)
+}
+
 export function drawScreen(c, data) {
   c.fillStyle = "#f4f6f9"
   c.fillRect(0, 0, SCREEN.width, SCREEN.height)
-  text(c, "9:41", 60, 70, body(32, 600))
-  box(c, 610, 46, 62, 28, 8, ink)
+  statusBar(c)
   text(c, "New quote", 48, 190, display(72))
   field(c, "Customer", data.customer, 260)
   field(c, "Job", "Kitchen tap and pipework", 420)
@@ -105,12 +122,13 @@ export function drawScreen(c, data) {
     text(c, money(amount, data.symbol), 644, y + 90, body(30), soft, "right")
   })
 
-  box(c, 0, 1300, SCREEN.width, 236, 0, "#ffffff")
-  rule(c, 1300, "#dde2ea")
-  text(c, "Total", 48, 1365, body(30), soft)
-  text(c, money(data.total, data.symbol), 48, 1430, display(58))
-  box(c, 396, 1346, 276, 100, 24, "#2563eb")
-  text(c, "Send quote", 534, 1408, body(34, 600), "#ffffff", "center")
+  box(c, 0, 1310, SCREEN.width, SCREEN.height - 1310, 0, "#ffffff")
+  rule(c, 1310, "#dde2ea")
+  text(c, "Total", 48, 1375, body(30), soft)
+  text(c, money(data.total, data.symbol), 48, 1440, display(58))
+  box(c, 396, 1356, 276, 100, 24, "#2563eb")
+  text(c, "Send quote", 534, 1418, body(34, 600), "#ffffff", "center")
+  box(c, 232, 1526, 256, 10, 5, ink)
 }
 
 export function drawInvoice(c, data, paid) {
