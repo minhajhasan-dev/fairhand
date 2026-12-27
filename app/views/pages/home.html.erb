@@ -1,38 +1,69 @@
-<div class="pt-2">
-  <h1 class="max-w-xl text-4xl sm:text-5xl">Quotes your customers can say yes to.</h1>
-  <p class="mt-3 max-w-md text-lg text-ink-soft">Write a quote on your phone and send your customer a link. When they accept it, it becomes an invoice.</p>
-  <div class="mt-5 flex flex-wrap items-center gap-3">
-    <%= button_to current_business ? "Open your demo" : "Try the demo", demo_path, class: "btn btn-primary" %>
-    <p class="hint">No account needed.</p>
-  </div>
-</div>
-
-<figure class="mt-10" aria-label="An example quote, stamped as accepted, with its yellow invoice copy underneath">
-  <div class="sheet z-10">
-    <div class="flex justify-between gap-4">
-      <p class="font-display text-xl font-bold">Calder &amp; Daughter<br>Plumbing</p>
-      <p class="text-right text-sm">Quote 0041<br>12 January</p>
+<% content_for :theme_colour, "#ffc21a" %>
+<% content_for :full do %>
+  <div class="story" data-controller="story" data-story-data-value="<%= sample_scene.to_json %>">
+    <div class="stage" aria-hidden="true">
+      <picture>
+        <source media="(min-aspect-ratio: 21/20)" srcset="<%= image_path "scene/first-wide.webp" %>">
+        <img src="<%= image_path "scene/first-tall.webp" %>" alt="" fetchpriority="high">
+      </picture>
+      <canvas data-story-target="canvas"></canvas>
     </div>
-    <dl class="ruled mt-4">
-      <div class="flex justify-between gap-3 py-2"><dt>Replace kitchen mixer tap</dt><dd>£186.00</dd></div>
-      <div class="flex justify-between gap-3 py-2"><dt>Move radiator in hallway</dt><dd>£240.00</dd></div>
-      <div class="flex justify-between gap-3 py-2"><dt>VAT at 20%</dt><dd>£85.20</dd></div>
-      <div class="flex justify-between gap-3 border-t-2! border-ink! py-2 text-lg font-semibold"><dt>Total</dt><dd>£511.20</dd></div>
-    </dl>
-    <div class="mt-2 flex justify-end">
-      <p class="stamp stamp-lands">Accepted<small>14 January</small></p>
+
+    <div class="chapters">
+      <section class="chapter">
+        <div>
+          <h1 class="text-[2.75rem] sm:text-6xl">Quotes your customers can say yes to.</h1>
+          <p class="mt-4 max-w-sm text-lg">Write it on your phone, send a link, and their yes becomes your invoice.</p>
+          <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <%= button_to current_business ? "Open your demo" : "Try the demo", demo_path, class: "btn btn-primary" %>
+            <p class="font-semibold">No account needed.</p>
+          </div>
+        </div>
+        <%= image_tag "scene/step-1.webp", class: "still", alt: "A chrome tap, a copper pipe, a brass valve and a copper float", loading: "lazy", width: 900, height: 900 %>
+      </section>
+
+      <section class="chapter">
+        <%= image_tag "scene/step-2.webp", class: "still", alt: "A quote listing each part with its price", loading: "lazy", width: 900, height: 900 %>
+        <div>
+          <h2>Every part becomes a line</h2>
+          <p class="mt-2">List the parts and the work while you are still in the kitchen. Tax and totals add up as you type, to the exact penny.</p>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <%= image_tag "scene/step-3.webp", class: "still", alt: "The quote stamped as accepted", loading: "lazy", width: 900, height: 900 %>
+        <div>
+          <h2>Your customer says yes</h2>
+          <p class="mt-2">They open your link on any phone, type their name and accept. No app, no account. After that the quote is locked, so nobody can change it.</p>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <%= image_tag "scene/step-4.webp", class: "still", alt: "A yellow invoice copy of the quote, stamped as paid", loading: "lazy", width: 900, height: 900 %>
+        <div>
+          <h2>The copy is your invoice</h2>
+          <p class="mt-2">It is raised the moment they accept, with nothing typed twice. You see what is due, what is late and what is paid.</p>
+        </div>
+      </section>
     </div>
   </div>
-  <div class="slides-out sheet-duplicate mx-2 -mt-1 flex justify-between gap-3 bg-duplicate px-4 pb-3 pt-4 font-semibold sm:mx-4">
-    <span>Invoice 0017</span><span>Due 28 January</span>
-  </div>
-</figure>
 
-<section class="mt-12" aria-labelledby="how">
-  <h2 id="how">From the first visit to being paid</h2>
-  <ol class="ruled mt-3 ">
-    <li class="py-3"><h3>Write it while you are still there</h3><p>Add each job and part. Tax and totals add up as you type.</p></li>
-    <li class="py-3"><h3>Send a link</h3><p>Your customer reads it on any phone and accepts it. No account or app.</p></li>
-    <li class="py-3"><h3>Invoice and chase</h3><p>The accepted quote is locked and copied to an invoice. See what is paid and what is overdue.</p></li>
-  </ol>
-</section>
+  <section class="mx-auto grid max-w-5xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.2fr] lg:py-24" aria-labelledby="more">
+    <div>
+      <h2 id="more" class="text-4xl sm:text-5xl">Try it with a plumber's books</h2>
+      <p class="mt-4 text-lg text-ink-soft">The demo comes with customers, quotes and an overdue invoice. Change anything. It is yours alone.</p>
+      <%= button_to current_business ? "Back to your demo" : "Start your demo", demo_path, class: "btn btn-sun mt-6" %>
+    </div>
+    <ul class="ruled border-y border-line">
+      <% [ [ "file-text", "PDF quotes and invoices", "A4 or Letter, to match the currency." ],
+           [ "clock-3", "Due and overdue", "Worked out on your own calendar and timezone." ],
+           [ "settings", "Your money and tax", "Pounds, euros or dollars, with your tax name and rates." ],
+           [ "lock", "Locked once accepted", "The database itself refuses any change." ] ].each do |name, term, detail| %>
+        <li class="flex gap-4 py-5">
+          <span class="h-fit rounded-full bg-sun p-2.5"><%= icon name, class: "size-6" %></span>
+          <div><h3><%= term %></h3><p class="text-ink-soft"><%= detail %></p></div>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

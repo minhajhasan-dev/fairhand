@@ -137,4 +137,5 @@
   .chapter, .chapter:first-child { @apply min-h-0 justify-start gap-4 py-8; }
   .still { display: block; @apply mx-auto w-full max-w-xl rounded-panel; }
   .chapter > div { @apply mx-auto lg:ml-auto; }
+  .chapter:first-child { padding-top: 5rem; }
 }

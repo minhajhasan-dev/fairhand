@@ -21,6 +21,8 @@ class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   # A phone-sized window, since that is where the app is used.
   driven_by :selenium, using: :headless_chrome, screen_size: [ 375, 812 ] do |options|
     options.logging_prefs = { browser: "ALL" }
+    # Lets a machine with no graphics card draw the 3D scene in software.
+    options.add_argument("--enable-unsafe-swiftshader")
   end
 
   # Catches blocked scripts and failed requests that a passing page can hide.
