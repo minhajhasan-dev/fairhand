@@ -104,6 +104,12 @@
   .app-nav a svg { @apply size-6 rounded-full p-0.5; }
   .app-nav a[aria-current="page"] { @apply text-ink; }
   .app-nav a[aria-current="page"] svg { @apply h-7 w-12 bg-accent text-white; }
+  /* A phone on its side is short: a slimmer tab bar, and nothing else pinned. */
+  @media (max-height: 500px) and (max-width: 1023.98px) {
+    .app-nav a { @apply min-h-11 flex-row gap-1.5; }
+    .app-nav a svg, .app-nav a[aria-current="page"] svg { @apply h-6 w-6; }
+    .total-bar { position: static !important; }
+  }
   @media (width >= 64rem) {
     .app-nav { @apply bottom-0 right-auto top-0 flex w-60 flex-col gap-1 border-r-2 border-t-0 px-3 pt-24; }
     .app-nav a { @apply min-h-12 flex-row justify-start gap-3 rounded-control px-3 text-base hover:bg-surface; }
