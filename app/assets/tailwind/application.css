@@ -1,1 +1,88 @@
 @import "tailwindcss";
+
+@theme {
+  --color-desk: #dfe3ec;
+  --color-paper: #fdfdfb;
+  --color-ink: #1b2340;
+  --color-ink-soft: #4b5578;
+  --color-carbon: #2743a6;
+  --color-carbon-deep: #1c3183;
+  --color-rule: #c3cce6;
+  --color-duplicate: #fbeaa2;
+  --color-duplicate-rule: #d9bf52;
+  --color-stamp: #a92119;
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; font-display: swap; src: url("bricolage.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; font-display: swap; src: url("bricolage-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url("IBMPlexSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url("IBMPlexSans-SemiBold.woff2") format("woff2"); }
+
+@layer base {
+  body { @apply bg-desk text-ink font-sans antialiased; font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { @apply font-display; text-wrap: balance; }
+  h1 { @apply text-3xl font-bold leading-tight sm:text-4xl; }
+  h2 { @apply text-xl font-bold; }
+  h3 { @apply text-base font-semibold; }
+  a { @apply underline-offset-2; }
+  :focus-visible { outline: 3px solid var(--color-carbon); outline-offset: 2px; }
+}
+
+@layer components {
+  /* A leaf from the pad: a square-cut sheet with the perforation along its head. */
+  .sheet {
+    @apply relative bg-paper px-4 pb-6 pt-8 sm:px-8;
+    box-shadow: 0 1px 2px rgb(27 35 64 / 0.18), 0 10px 24px -14px rgb(27 35 64 / 0.35);
+  }
+  .sheet::before {
+    content: "";
+    position: absolute;
+    inset: 0.55rem 0.5rem auto;
+    height: 0.4rem;
+    background: radial-gradient(circle, var(--color-desk) 0.19rem, transparent 0.21rem) 0 0 / 0.9rem 0.4rem repeat-x;
+  }
+  .sheet-duplicate { @apply bg-duplicate; --color-rule: var(--color-duplicate-rule); }
+
+  .ruled > * + * { border-top: 1px solid var(--color-rule); }
+
+  .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-sm border-2 border-carbon px-4 py-2 font-semibold no-underline; }
+  .btn-primary { @apply bg-carbon text-white hover:bg-carbon-deep hover:border-carbon-deep; }
+  .btn-quiet { @apply bg-transparent text-carbon hover:bg-carbon/10; }
+  .btn-danger { @apply border-stamp bg-transparent text-stamp hover:bg-stamp/10; }
+  .link { @apply text-carbon underline; }
+
+  .field { @apply flex flex-col gap-1; }
+  .field > label, .label { @apply text-sm font-semibold; }
+  .hint { @apply text-sm text-ink-soft; }
+  .input {
+    @apply min-h-11 w-full min-w-0 rounded-sm border border-ink-soft/50 bg-white px-3 py-2 text-base;
+  }
+  .input[aria-invalid="true"] { @apply border-2 border-stamp; }
+
+  .tag { @apply inline-block rounded-sm border px-2 text-sm font-semibold; }
+
+  .stamp {
+    @apply inline-block rounded-md px-4 py-1 text-center font-display text-2xl font-extrabold text-stamp;
+    border: 4px double currentColor;
+    transform: rotate(-7deg);
+    mix-blend-mode: multiply;
+  }
+  .stamp small { @apply block font-sans text-sm font-semibold; }
+  .stamp-lands { animation: stamp-lands 420ms cubic-bezier(0.3, 1.4, 0.5, 1) 250ms both; }
+  .slides-out { animation: slides-out 500ms ease-out 750ms both; }
+}
+
+@keyframes stamp-lands {
+  from { opacity: 0; transform: rotate(-2deg) scale(2.2); }
+  to { opacity: 1; transform: rotate(-7deg) scale(1); }
+}
+@keyframes slides-out {
+  from { opacity: 0; transform: translateY(-2rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stamp-lands, .slides-out { animation: none; }
+}

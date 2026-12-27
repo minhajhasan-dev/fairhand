@@ -1,31 +1,36 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <title><%= content_for(:title) || "Fairhand" %></title>
+    <meta charset="utf-8">
+    <title><%= [ content_for(:title), "Fairhand" ].compact.join(" | ") %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Fairhand">
-    <meta name="mobile-web-app-capable" content="yes">
+    <% description = content_for(:description) || "Write a quote on your phone, send your customer a link, and turn their yes into an invoice. A concept project." %>
+    <meta name="description" content="<%= description %>">
+    <meta property="og:title" content="<%= content_for(:title) || "Fairhand" %>">
+    <meta property="og:description" content="<%= description %>">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#dfe3ec">
+    <%= yield :head %>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-
-    <%= yield :head %>
-
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
-    <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
-
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= preload_link_tag "bricolage.woff2", as: "font", type: "font/woff2", crossorigin: true %>
+    <%= preload_link_tag "IBMPlexSans-Regular.woff2", as: "font", type: "font/woff2", crossorigin: true %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <main class="container mx-auto mt-28 px-5 flex">
+  <body class="min-h-dvh">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-10 focus:bg-paper focus:p-3">Skip to content</a>
+    <%= render "layouts/header" %>
+    <main id="main" class="mx-auto w-full max-w-3xl px-3 py-6 sm:px-6">
+      <%= render "layouts/flash" %>
       <%= yield %>
     </main>
+    <footer class="mx-auto max-w-3xl px-4 pb-8 text-sm text-ink-soft sm:px-6">
+      <p>Fairhand is a concept project by <a class="underline" href="https://minhajhasan.com">Minhajul Hasan</a>. The businesses and people in it are made up.</p>
+      <p class="mt-1"><%= link_to "Privacy", privacy_path, class: "underline" %></p>
+    </footer>
   </body>
 </html>

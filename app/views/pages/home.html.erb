@@ -1,0 +1,35 @@
+<div class="pt-2">
+  <h1 class="max-w-md text-4xl sm:text-5xl">Quotes your customers can say yes to.</h1>
+  <p class="mt-3 max-w-md text-lg text-ink-soft">Write a quote on your phone and send your customer a link. When they accept it, it becomes an invoice.</p>
+  <%= yield :start %>
+</div>
+
+<figure class="mt-10" aria-label="An example quote, stamped as accepted, with its yellow invoice copy underneath">
+  <div class="sheet z-10">
+    <div class="flex justify-between gap-4">
+      <p class="font-display text-xl font-bold">Calder &amp; Daughter<br>Plumbing</p>
+      <p class="text-right text-sm">Quote 0041<br>12 January</p>
+    </div>
+    <dl class="ruled mt-4">
+      <div class="flex justify-between gap-3 py-2"><dt>Replace kitchen mixer tap</dt><dd>£186.00</dd></div>
+      <div class="flex justify-between gap-3 py-2"><dt>Move radiator in hallway</dt><dd>£240.00</dd></div>
+      <div class="flex justify-between gap-3 py-2"><dt>VAT at 20%</dt><dd>£85.20</dd></div>
+      <div class="flex justify-between gap-3 border-t-2! border-ink! py-2 text-lg font-semibold"><dt>Total</dt><dd>£511.20</dd></div>
+    </dl>
+    <div class="mt-2 flex justify-end">
+      <p class="stamp stamp-lands">Accepted<small>14 January</small></p>
+    </div>
+  </div>
+  <div class="slides-out sheet-duplicate mx-2 -mt-1 flex justify-between gap-3 bg-duplicate px-4 pb-3 pt-4 font-semibold sm:mx-4">
+    <span>Invoice 0017</span><span>Due 28 January</span>
+  </div>
+</figure>
+
+<section class="mt-12" aria-labelledby="how">
+  <h2 id="how">From the first visit to being paid</h2>
+  <ol class="ruled mt-3 [--color-rule:#aab3cd]">
+    <li class="py-3"><h3>Write it while you are still there</h3><p>Add each job and part. Tax and totals add up as you type.</p></li>
+    <li class="py-3"><h3>Send a link</h3><p>Your customer reads it on any phone and accepts it. No account or app.</p></li>
+    <li class="py-3"><h3>Invoice and chase</h3><p>The accepted quote is locked and copied to an invoice. See what is paid and what is overdue.</p></li>
+  </ol>
+</section>
