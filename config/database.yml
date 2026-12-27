@@ -1,0 +1,18 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS", 3) %>
+
+development:
+  <<: *default
+  database: fairhand_development
+
+test:
+  <<: *default
+  database: fairhand_test
+
+production:
+  <<: *default
+  url: <%= ENV["DATABASE_URL"] %>
+  # Neon pools connections, which prepared statements do not survive.
+  prepared_statements: false
