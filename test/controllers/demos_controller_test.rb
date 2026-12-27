@@ -7,7 +7,7 @@ class DemosControllerTest < ActionDispatch::IntegrationTest
       post demo_path # a second tap reuses it
     end
     follow_redirect!
-    assert_select "h1", "Settings"
+    assert_select "h1", "Customers"
 
     assert_difference -> { Business.count }, -1 do
       delete demo_path

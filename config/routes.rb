@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   get "privacy", to: "pages#privacy"
 
   resource :demo, only: %i[create destroy]
+  resources :customers, only: %i[index new create edit update]
   resource :settings, only: %i[edit update]
 
   get "up" => "rails/health#show", as: :rails_health_check

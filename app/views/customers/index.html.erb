@@ -1,0 +1,20 @@
+<% content_for :title, "Customers" %>
+<div class="mb-4 flex items-center justify-between gap-3">
+  <h1>Customers</h1>
+  <%= link_to "Add customer", new_customer_path, class: "btn btn-primary" %>
+</div>
+
+<% if @customers.any? %>
+  <ul class="sheet ruled">
+    <% @customers.each do |customer| %>
+      <li>
+        <%= link_to edit_customer_path(customer), class: "block py-3 no-underline" do %>
+          <span class="block font-semibold"><%= customer.name %></span>
+          <span class="hint block"><%= customer.address.to_s.lines.first&.strip.presence || customer.phone.presence || customer.email %></span>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="sheet">No customers yet. Add the person you are quoting.</p>
+<% end %>

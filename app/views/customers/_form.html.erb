@@ -1,0 +1,8 @@
+<%= form_with model: customer, class: "sheet space-y-4" do |f| %>
+  <% if customer.errors[:base].any? %><p role="alert" class="font-semibold text-stamp"><%= customer.errors[:base].to_sentence %></p><% end %>
+  <%= field f, :name, maxlength: 80, required: true, autocomplete: "off" %>
+  <%= field f, :phone, as: :telephone_field, maxlength: 30, autocomplete: "off", hint: "To send the quote by message. Optional." %>
+  <%= field f, :email, as: :email_field, maxlength: 120, autocomplete: "off", hint: "Optional." %>
+  <%= field f, :address, as: :text_area, rows: 3, maxlength: 300, hint: "Where the work is. Printed on the quote." %>
+  <%= f.submit customer.new_record? ? "Add customer" : "Save customer", class: "btn btn-primary w-full sm:w-auto" %>
+<% end %>

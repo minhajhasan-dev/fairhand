@@ -2,6 +2,7 @@
   <%= link_to "Fairhand", root_path, class: "font-display text-2xl font-extrabold no-underline" %>
   <% if current_business && controller_name != "public_quotes" %>
     <nav aria-label="Your business" class="mt-1 flex gap-5 overflow-x-auto border-b border-ink-soft/30">
+      <%= nav_link "Customers", "/customers" %>
       <%= nav_link "Settings", "/settings" %>
     </nav>
   <% end %>

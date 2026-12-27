@@ -8,6 +8,8 @@ class Business < ApplicationRecord
 
   has_secure_token :demo_token
 
+  has_many :customers, dependent: :delete_all
+
   normalizes :name, :phone, :email, :tax_number, :tax_name, with: ->(value) { value.strip }
 
   validates :name, presence: true, length: { maximum: 80 }
