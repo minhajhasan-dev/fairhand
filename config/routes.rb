@@ -7,6 +7,11 @@ Rails.application.routes.draw do
     post :duplicate, on: :member
     post :deliver, on: :member
   end
+  resources :invoices, only: %i[index show] do
+    post :paid, on: :member
+    post :unpaid, on: :member
+  end
+
   # What the customer sees. The long random token is the only key.
   scope "q/:token", controller: :public_quotes do
     get "", action: :show, as: :public_quote

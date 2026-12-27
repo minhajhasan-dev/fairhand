@@ -10,6 +10,8 @@ class Quote < ApplicationRecord
   accepts_nested_attributes_for :line_items, allow_destroy: true,
     reject_if: ->(line) { line.values_at(:description, :price_text).all?(&:blank?) && line[:id].blank? }
 
+  has_one :invoice
+
   has_secure_token :public_token
 
   normalizes :title, :notes, with: ->(value) { value.strip }
@@ -48,6 +50,8 @@ class Quote < ApplicationRecord
         next false
       end
       update!(status: "accepted", accepted_at: Time.current, accepted_name: name.strip.first(80), issued_to: parties)
+      Invoice.raise_for!(self)
+      true
     end
   end
 

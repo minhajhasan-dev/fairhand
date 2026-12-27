@@ -1,0 +1,43 @@
+<% quote = invoice.quote %>
+<% totals = quote.totals %>
+<% from = quote.issued_to["business"] %>
+<% to = quote.issued_to["customer"] %>
+<div class="flex flex-wrap justify-between gap-x-6 gap-y-3">
+  <div>
+    <p class="font-display text-xl font-bold"><%= from["name"] %></p>
+    <p class="whitespace-pre-line text-sm"><%= from["address"] %></p>
+    <p class="text-sm"><%= from["phone"] %></p>
+    <p class="break-all text-sm"><%= from["email"] %></p>
+    <% if from["tax_number"].present? %><p class="text-sm"><%= quote.tax_name %> number <%= from["tax_number"] %></p><% end %>
+  </div>
+  <div class="sm:text-right">
+    <p class="font-semibold">Invoice <%= invoice.reference %></p>
+    <p class="text-sm">Issued <%= day invoice.issued_on %></p>
+    <p class="text-sm font-semibold">Due <%= day invoice.due_on %></p>
+  </div>
+</div>
+
+<div class="mt-4">
+  <p class="label">To</p>
+  <p><%= to["name"] %></p>
+  <p class="whitespace-pre-line text-sm"><%= to["address"] %></p>
+</div>
+
+<h2 class="mt-6"><%= quote.title %></h2>
+<ul class="ruled mt-2 border-y border-rule">
+  <% quote.line_items.each do |line| %>
+    <li class="flex justify-between gap-3 py-2">
+      <span class="min-w-0 break-words"><%= line.description %><span class="block text-sm"><%= line.quantity_text %> × <%= money line.unit_price, quote.currency %></span></span>
+      <span class="shrink-0"><%= money line.total_line.net, quote.currency %></span>
+    </li>
+  <% end %>
+</ul>
+
+<dl class="ml-auto mt-3 max-w-xs space-y-1">
+  <div class="flex justify-between gap-4"><dt>Subtotal</dt><dd><%= money totals.net, quote.currency %></dd></div>
+  <% totals.tax_by_rate.each do |rate, amount| %>
+    <div class="flex justify-between gap-4"><dt><%= quote.tax_name %> at <%= Business.percent(rate) %>%</dt><dd><%= money amount, quote.currency %></dd></div>
+  <% end %>
+  <div class="flex justify-between gap-4 border-t-2 border-ink pt-2 text-xl font-semibold"><dt>Total</dt><dd><%= money totals.total, quote.currency %></dd></div>
+</dl>
+<p class="mt-4 text-sm">From quote <%= quote.reference %>, accepted by <%= quote.accepted_name %> on <%= moment quote.accepted_at, invoice.business %>.</p>

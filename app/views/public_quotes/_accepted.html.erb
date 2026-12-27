@@ -1,1 +1,7 @@
-<p class="mt-4">Thank you. <%= @quote.business.name %> can see that you accepted.</p>
+<% invoice = @quote.invoice %>
+<div class="sheet-duplicate mx-2 -mt-1 bg-duplicate px-4 pb-4 pt-5 sm:mx-4 <%= "slides-out" if params[:stamped] %>">
+  <p class="flex flex-wrap justify-between gap-2 font-semibold">
+    <span>Invoice <%= invoice.reference %></span><span><%= invoice.paid_on ? "Paid" : "Due #{day invoice.due_on}" %></span>
+  </p>
+  <p class="mt-1 text-sm">Thank you. <%= @quote.business.name %> can see that you accepted.</p>
+</div>

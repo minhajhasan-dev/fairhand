@@ -142,6 +142,42 @@ ALTER SEQUENCE public.customers_id_seq OWNED BY public.customers.id;
 
 
 --
+-- Name: invoices; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.invoices (
+    id bigint NOT NULL,
+    business_id bigint NOT NULL,
+    quote_id bigint NOT NULL,
+    number integer NOT NULL,
+    issued_on date NOT NULL,
+    due_on date NOT NULL,
+    paid_on date,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: invoices_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.invoices_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: invoices_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.invoices_id_seq OWNED BY public.invoices.id;
+
+
+--
 -- Name: line_items; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -248,6 +284,13 @@ ALTER TABLE ONLY public.customers ALTER COLUMN id SET DEFAULT nextval('public.cu
 
 
 --
+-- Name: invoices id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.invoices ALTER COLUMN id SET DEFAULT nextval('public.invoices_id_seq'::regclass);
+
+
+--
 -- Name: line_items id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -283,6 +326,14 @@ ALTER TABLE ONLY public.businesses
 
 ALTER TABLE ONLY public.customers
     ADD CONSTRAINT customers_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: invoices invoices_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.invoices
+    ADD CONSTRAINT invoices_pkey PRIMARY KEY (id);
 
 
 --
@@ -328,6 +379,27 @@ CREATE INDEX index_businesses_on_updated_at ON public.businesses USING btree (up
 --
 
 CREATE INDEX index_customers_on_business_id ON public.customers USING btree (business_id);
+
+
+--
+-- Name: index_invoices_on_business_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_invoices_on_business_id ON public.invoices USING btree (business_id);
+
+
+--
+-- Name: index_invoices_on_business_id_and_number; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_invoices_on_business_id_and_number ON public.invoices USING btree (business_id, number);
+
+
+--
+-- Name: index_invoices_on_quote_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_invoices_on_quote_id ON public.invoices USING btree (quote_id);
 
 
 --
@@ -380,11 +452,27 @@ CREATE TRIGGER quotes_locked BEFORE UPDATE ON public.quotes FOR EACH ROW EXECUTE
 
 
 --
+-- Name: invoices fk_rails_50dd6c4fff; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.invoices
+    ADD CONSTRAINT fk_rails_50dd6c4fff FOREIGN KEY (quote_id) REFERENCES public.quotes(id) ON DELETE CASCADE;
+
+
+--
 -- Name: line_items fk_rails_73edc92608; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.line_items
     ADD CONSTRAINT fk_rails_73edc92608 FOREIGN KEY (quote_id) REFERENCES public.quotes(id) ON DELETE CASCADE;
+
+
+--
+-- Name: invoices fk_rails_830b37ed59; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.invoices
+    ADD CONSTRAINT fk_rails_830b37ed59 FOREIGN KEY (business_id) REFERENCES public.businesses(id) ON DELETE CASCADE;
 
 
 --
@@ -418,6 +506,7 @@ ALTER TABLE ONLY public.quotes
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261227172109'),
 ('20261227172029'),
 ('20261227171955'),
 ('20261227171858'),

@@ -20,7 +20,7 @@
 <% end %>
 
 <% if @quote.accepted? %>
-  <p class="mb-4">Accepted by <%= @quote.accepted_name %> on <%= moment @quote.accepted_at, current_business %>.</p>
+  <p class="mb-4">Accepted by <%= @quote.accepted_name %> on <%= moment @quote.accepted_at, current_business %>. <%= link_to "Open #{@quote.invoice.reference}", @quote.invoice, class: "link" %></p>
 <% end %>
 
 <div class="sheet">

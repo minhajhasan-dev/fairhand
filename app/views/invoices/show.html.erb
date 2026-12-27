@@ -1,0 +1,19 @@
+<% content_for :title, @invoice.reference %>
+<div class="mb-4 flex items-center justify-between gap-3">
+  <h1><%= @invoice.reference %></h1>
+  <%= render "status", invoice: @invoice %>
+</div>
+
+<div class="sheet sheet-duplicate">
+  <%= render "document", invoice: @invoice %>
+</div>
+
+<div class="mt-4 flex flex-wrap gap-3">
+  <% if @invoice.paid_on %>
+    <p class="w-full">Paid on <%= day @invoice.paid_on %>.</p>
+    <%= button_to "Undo: not paid yet", unpaid_invoice_path(@invoice), class: "btn btn-quiet" %>
+  <% else %>
+    <%= button_to "Mark as paid", paid_invoice_path(@invoice), class: "btn btn-primary" %>
+  <% end %>
+  <%= link_to "See the accepted quote", quote_path(@invoice.quote), class: "btn btn-quiet" %>
+</div>

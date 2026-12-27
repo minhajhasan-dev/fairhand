@@ -22,12 +22,28 @@ module DemoWorkspace
   end
 
   def self.add_quotes(business, (shah, brearley, cafe))
-    quote(business, shah, "Kitchen tap and hall radiator",
+    # One of each state, so every screen has something on it.
+    fence = quote(business, cafe, "Outside tap and drain", [ "Fit an outside tap", 1, 120_00 ], [ "Clear the yard drain", 1, 85_00 ])
+    accept(fence, "Dana Cole", days_ago: 40)
+    paid = quote(business, brearley, "Replace toilet cistern", [ "New cistern, fitted", 1, 165_00 ])
+    accept(paid, "Ellie Brearley", days_ago: 21)
+    paid.invoice.update!(paid_on: business.today - 9)
+
+    waiting = quote(business, shah, "Kitchen tap and hall radiator",
       [ "Supply and fit a kitchen mixer tap", 1, 186_00 ], [ "Move the hallway radiator", 1, 240_00 ])
+    waiting.send_to_customer!
     quote(business, brearley, "Boiler service and two valves",
       [ "Annual boiler service", 1, 95_00 ], [ "Thermostatic radiator valve, fitted", 2, 48_50 ])
     quote(business, cafe, "New sink for the café kitchen",
       [ "Stainless double sink", 1, 312_00 ], [ "Labour, per hour", BigDecimal("4.5"), 46_00 ])
+  end
+
+  # Accepts a sample quote, then moves it into the past.
+  def self.accept(quote, name, days_ago:)
+    quote.send_to_customer!
+    quote.accept(name:, version: quote.lock_version)
+    issued_on = quote.business.today - days_ago
+    quote.invoice.update!(issued_on:, due_on: issued_on + quote.business.payment_days)
   end
 
   def self.quote(business, customer, title, *lines)

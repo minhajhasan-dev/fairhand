@@ -8,6 +8,7 @@ class Business < ApplicationRecord
 
   has_secure_token :demo_token
 
+  has_many :invoices, dependent: :delete_all
   has_many :quotes, dependent: :delete_all
   has_many :customers, dependent: :delete_all
 
