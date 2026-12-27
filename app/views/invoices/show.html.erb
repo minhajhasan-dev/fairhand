@@ -15,5 +15,6 @@
   <% else %>
     <%= button_to "Mark as paid", paid_invoice_path(@invoice), class: "btn btn-primary" %>
   <% end %>
+  <%= link_to "Open PDF", pdf_invoice_path(@invoice), class: "btn btn-quiet", data: { turbo: false } %>
   <%= link_to "See the accepted quote", quote_path(@invoice.quote), class: "btn btn-quiet" %>
 </div>

@@ -22,11 +22,13 @@
 
 <% if @quote.accepted? %>
   <%= render "accepted" %>
+  <%= link_to "Download invoice (PDF)", pdf_public_quote_path(@quote.public_token), class: "btn btn-quiet mt-4", data: { turbo: false } %>
 <% elsif @quote.declined? %>
   <p class="mt-4">You declined this quote. To talk it over, contact <%= @quote.business.name %>.</p>
 <% elsif @quote.expired? %>
   <p class="mt-4">This quote ran out on <%= day @quote.valid_until %>. Ask <%= @quote.business.name %> for a new one.</p>
 <% else %>
+  <%= link_to "Download quote (PDF)", pdf_public_quote_path(@quote.public_token), class: "link mt-3 inline-flex min-h-11 items-center", data: { turbo: false } %>
   <%= form_with url: accept_public_quote_path(@quote.public_token), class: "mt-4 space-y-3 bg-paper px-4 py-4" do %>
     <%= hidden_field_tag :version, @quote.lock_version, id: nil %>
     <div class="field">

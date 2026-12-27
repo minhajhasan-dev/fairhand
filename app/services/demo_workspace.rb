@@ -41,9 +41,7 @@ module DemoWorkspace
   # Accepts a sample quote, then moves it into the past.
   def self.accept(quote, name, days_ago:)
     quote.send_to_customer!
-    quote.accept(name:, version: quote.lock_version)
-    issued_on = quote.business.today - days_ago
-    quote.invoice.update!(issued_on:, due_on: issued_on + quote.business.payment_days)
+    quote.accept(name:, version: quote.lock_version, at: days_ago.days.ago)
   end
 
   def self.quote(business, customer, title, *lines)

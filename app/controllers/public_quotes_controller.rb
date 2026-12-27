@@ -1,8 +1,15 @@
 class PublicQuotesController < ApplicationController
+  include SendsPdf
+
   before_action :set_quote
   rate_limit to: 20, within: 1.minute, only: %i[accept decline]
 
   def show
+  end
+
+  # The quote until it is accepted, then the invoice.
+  def pdf
+    send_pdf DocumentPdf.new(@quote, invoice: @quote.invoice)
   end
 
   def accept

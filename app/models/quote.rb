@@ -43,13 +43,13 @@ class Quote < ApplicationRecord
 
   # The version is what the customer had on screen. The row lock makes a second
   # tap, or an edit arriving at the same moment, wait its turn.
-  def accept(name:, version:)
+  def accept(name:, version:, at: Time.current)
     answer(version) do
       if name.to_s.strip.blank?
         errors.add(:accepted_name, "is needed to accept")
         next false
       end
-      update!(status: "accepted", accepted_at: Time.current, accepted_name: name.strip.first(80), issued_to: parties)
+      update!(status: "accepted", accepted_at: at, accepted_name: name.strip.first(80), issued_to: parties)
       Invoice.raise_for!(self)
       true
     end

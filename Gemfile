@@ -52,3 +52,8 @@ group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
 end
+
+# PDF quotes and invoices, in plain Ruby to fit a small server
+gem "prawn"
+gem "prawn-table"
+gem "matrix" # Prawn needs it and Ruby no longer ships it by default

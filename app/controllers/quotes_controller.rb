@@ -1,6 +1,8 @@
 class QuotesController < ApplicationController
+  include SendsPdf
+
   before_action :require_business
-  before_action :set_quote, only: %i[show edit update destroy duplicate deliver]
+  before_action :set_quote, only: %i[show edit update destroy duplicate deliver pdf]
   before_action :require_editable, only: %i[edit update]
 
   def index
@@ -22,6 +24,10 @@ class QuotesController < ApplicationController
   end
 
   def show
+  end
+
+  def pdf
+    send_pdf DocumentPdf.new(@quote)
   end
 
   def edit

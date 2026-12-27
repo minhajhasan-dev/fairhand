@@ -7,7 +7,7 @@ class Invoice < ApplicationRecord
 
   def self.raise_for!(quote)
     business = quote.business.lock!
-    issued_on = business.today
+    issued_on = quote.accepted_at.in_time_zone(business.time_zone).to_date
     create!(quote:, business:, issued_on:, due_on: issued_on + business.payment_days,
       number: business.invoices.maximum(:number).to_i + 1)
   end

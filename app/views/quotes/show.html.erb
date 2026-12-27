@@ -28,6 +28,7 @@
 </div>
 
 <div class="mt-4 flex flex-wrap gap-3">
+  <%= link_to "Open PDF", pdf_quote_path(@quote), class: "btn btn-quiet", data: { turbo: false } %>
   <% if @quote.editable? %>
     <%= link_to "Edit quote", edit_quote_path(@quote), class: "btn btn-quiet" %>
   <% end %>
