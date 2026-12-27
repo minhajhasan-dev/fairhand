@@ -10,6 +10,44 @@ SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
 
+--
+-- Name: refuse_answered_line_change(); Type: FUNCTION; Schema: public; Owner: -
+--
+
+CREATE FUNCTION public.refuse_answered_line_change() RETURNS trigger
+    LANGUAGE plpgsql
+    AS $$
+DECLARE
+  parent_status text;
+  parent_id bigint := CASE WHEN TG_OP = 'DELETE' THEN OLD.quote_id ELSE NEW.quote_id END;
+BEGIN
+  -- Waits for an acceptance that is in progress. A deleted quote has no row, so its lines may go.
+  SELECT status INTO parent_status FROM quotes WHERE id = parent_id FOR SHARE;
+  IF parent_status IN ('accepted', 'declined') THEN
+    RAISE EXCEPTION 'quote % has been answered and its lines cannot change', parent_id USING ERRCODE = 'check_violation';
+  END IF;
+  IF TG_OP = 'UPDATE' AND OLD.quote_id <> NEW.quote_id THEN
+    RAISE EXCEPTION 'a line cannot move to another quote' USING ERRCODE = 'check_violation';
+  END IF;
+  RETURN CASE WHEN TG_OP = 'DELETE' THEN OLD ELSE NEW END;
+END $$;
+
+
+--
+-- Name: refuse_answered_quote_change(); Type: FUNCTION; Schema: public; Owner: -
+--
+
+CREATE FUNCTION public.refuse_answered_quote_change() RETURNS trigger
+    LANGUAGE plpgsql
+    AS $$
+BEGIN
+  IF OLD.status IN ('accepted', 'declined') THEN
+    RAISE EXCEPTION 'quote % has been answered and cannot change', OLD.id USING ERRCODE = 'check_violation';
+  END IF;
+  RETURN NEW;
+END $$;
+
+
 SET default_tablespace = '';
 
 SET default_table_access_method = heap;
@@ -328,6 +366,20 @@ CREATE UNIQUE INDEX index_quotes_on_public_token ON public.quotes USING btree (p
 
 
 --
+-- Name: line_items line_items_locked; Type: TRIGGER; Schema: public; Owner: -
+--
+
+CREATE TRIGGER line_items_locked BEFORE INSERT OR DELETE OR UPDATE ON public.line_items FOR EACH ROW EXECUTE FUNCTION public.refuse_answered_line_change();
+
+
+--
+-- Name: quotes quotes_locked; Type: TRIGGER; Schema: public; Owner: -
+--
+
+CREATE TRIGGER quotes_locked BEFORE UPDATE ON public.quotes FOR EACH ROW EXECUTE FUNCTION public.refuse_answered_quote_change();
+
+
+--
 -- Name: line_items fk_rails_73edc92608; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -366,6 +418,7 @@ ALTER TABLE ONLY public.quotes
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261227172029'),
 ('20261227171955'),
 ('20261227171858'),
 ('20261227171839');

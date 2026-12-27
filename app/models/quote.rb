@@ -35,6 +35,26 @@ class Quote < ApplicationRecord
     sent? && valid_until < business.today
   end
 
+  def send_to_customer!
+    with_lock { update!(status: "sent", sent_at: Time.current) if draft? }
+  end
+
+  # The version is what the customer had on screen. The row lock makes a second
+  # tap, or an edit arriving at the same moment, wait its turn.
+  def accept(name:, version:)
+    answer(version) do
+      if name.to_s.strip.blank?
+        errors.add(:accepted_name, "is needed to accept")
+        next false
+      end
+      update!(status: "accepted", accepted_at: Time.current, accepted_name: name.strip.first(80), issued_to: parties)
+    end
+  end
+
+  def decline(version:)
+    answer(version) { update!(status: "declined", declined_at: Time.current) }
+  end
+
   def reference
     "Q-#{number.to_s.rjust(4, "0")}"
   end
@@ -50,6 +70,28 @@ class Quote < ApplicationRecord
   end
 
   private
+    def answer(version)
+      with_lock do
+        if !sent? || expired?
+          errors.add(:base, "This quote can no longer be answered.")
+          false
+        elsif version.to_s != lock_version.to_s
+          errors.add(:base, "This quote changed while you were reading it. Check it again, then answer.")
+          false
+        else
+          yield
+        end
+      end
+    end
+
+    # Names and addresses as they stood, so later edits cannot reword an accepted quote.
+    def parties
+      {
+        "business" => business.slice(:name, :address, :phone, :email, :tax_number),
+        "customer" => customer.slice(:name, :address)
+      }
+    end
+
     def copy_from_business
       return unless business
       self.currency ||= business.currency

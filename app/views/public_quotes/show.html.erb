@@ -1,0 +1,40 @@
+<% content_for :title, "Quote #{@quote.reference} from #{@quote.business.name}" %>
+<% content_for :head do %><meta name="robots" content="noindex"><% end %>
+<h1 class="sr-only">Quote <%= @quote.reference %>, <%= @quote.title %></h1>
+
+<% if current_business == @quote.business %>
+  <p class="mb-4 border-l-4 border-carbon bg-paper px-4 py-3">This is what your customer sees. <%= link_to "Back to your quote", quote_path(@quote), class: "link" %></p>
+<% end %>
+
+<% if @quote.errors.any? %>
+  <p role="alert" class="mb-4 border-l-4 border-stamp bg-paper px-4 py-3"><%= @quote.errors.full_messages.to_sentence.sub("Accepted name", "Your name") %></p>
+<% end %>
+
+<div class="sheet z-10">
+  <%= render "quotes/document", quote: @quote %>
+  <% if @quote.accepted? %>
+    <div class="mt-4 flex justify-end">
+      <p class="stamp <%= "stamp-lands" if params[:stamped] %>">Accepted<small><%= day @quote.accepted_at.in_time_zone(@quote.business.time_zone) %></small></p>
+    </div>
+    <p class="hint mt-3 text-right">Accepted by <%= @quote.accepted_name %></p>
+  <% end %>
+</div>
+
+<% if @quote.accepted? %>
+  <%= render "accepted" %>
+<% elsif @quote.declined? %>
+  <p class="mt-4">You declined this quote. To talk it over, contact <%= @quote.business.name %>.</p>
+<% elsif @quote.expired? %>
+  <p class="mt-4">This quote ran out on <%= day @quote.valid_until %>. Ask <%= @quote.business.name %> for a new one.</p>
+<% else %>
+  <%= form_with url: accept_public_quote_path(@quote.public_token), class: "mt-4 space-y-3 bg-paper px-4 py-4" do %>
+    <%= hidden_field_tag :version, @quote.lock_version, id: nil %>
+    <div class="field">
+      <%= label_tag :accepted_name, "Your name" %>
+      <%= text_field_tag :accepted_name, params[:accepted_name], class: "input", required: true, maxlength: 80, autocomplete: "name" %>
+      <p class="hint">Kept with the quote, to record who accepted it.</p>
+    </div>
+    <%= submit_tag "Accept quote", class: "btn btn-primary w-full" %>
+  <% end %>
+  <%= button_to "Decline", decline_public_quote_path(@quote.public_token), params: { version: @quote.lock_version }, class: "link mt-2 min-h-11 cursor-pointer", form: { data: { turbo_confirm: "Decline this quote?" } } %>
+<% end %>

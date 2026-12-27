@@ -1,6 +1,6 @@
 class QuotesController < ApplicationController
   before_action :require_business
-  before_action :set_quote, only: %i[show edit update destroy duplicate]
+  before_action :set_quote, only: %i[show edit update destroy duplicate deliver]
   before_action :require_editable, only: %i[edit update]
 
   def index
@@ -42,6 +42,12 @@ class QuotesController < ApplicationController
 
     @quote.destroy!
     redirect_to quotes_path, notice: "#{@quote.reference} deleted.", status: :see_other
+  end
+
+  # Marks the quote as sent. The owner shares the link themselves.
+  def deliver
+    @quote.send_to_customer!
+    redirect_to @quote, notice: "#{@quote.reference} is ready to share."
   end
 
   def duplicate

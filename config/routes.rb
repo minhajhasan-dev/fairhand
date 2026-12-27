@@ -5,7 +5,15 @@ Rails.application.routes.draw do
   resource :demo, only: %i[create destroy]
   resources :quotes do
     post :duplicate, on: :member
+    post :deliver, on: :member
   end
+  # What the customer sees. The long random token is the only key.
+  scope "q/:token", controller: :public_quotes do
+    get "", action: :show, as: :public_quote
+    post "accept", as: :accept_public_quote
+    post "decline", as: :decline_public_quote
+  end
+
   resources :customers, only: %i[index new create edit update]
   resource :settings, only: %i[edit update]
 
