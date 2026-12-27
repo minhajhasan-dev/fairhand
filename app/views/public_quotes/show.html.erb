@@ -10,6 +10,13 @@
   <p role="alert" class="notice notice-alert"><%= @quote.errors.full_messages.to_sentence.sub("Accepted name", "Your name") %></p>
 <% end %>
 
+<% if @quote.accepted? && params[:stamped] %>
+  <%# Plays once, then the document below is the record. %>
+  <div hidden aria-hidden="true" class="mb-4 overflow-hidden rounded-panel bg-sun" data-controller="celebrate" data-celebrate-data-value="<%= quote_scene(@quote).to_json %>">
+    <canvas data-celebrate-target="canvas" class="block h-[62svh] max-h-136 w-full"></canvas>
+  </div>
+<% end %>
+
 <div class="sheet z-10">
   <%= render "quotes/document", quote: @quote %>
   <% if @quote.accepted? %>
