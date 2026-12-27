@@ -8,7 +8,7 @@ Quotes and invoices for tradespeople. A plumber writes a quote on a phone, the c
 
 ## What it does
 
-- A landing page that tells the story in 3D: plumbing parts become priced lines, a stamp lands, a yellow copy peels away as the invoice.
+- A landing page that tells the story in 3D: a quote written on a phone lifts off as paper, a stamp lands, and a yellow copy peels away as the invoice.
 - An overview of what is owed, overdue and waiting.
 - Customers, quotes with line items, and totals that update as you type.
 - A public page for each sent quote, where the customer accepts or declines with no account.
