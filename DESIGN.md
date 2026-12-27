@@ -1,0 +1,36 @@
+# Design
+
+**Idea:** bright trade-counter yellow, near-black ink and white paper. The landing page shows real parts turning into priced lines.
+
+## Colour (`app/assets/tailwind/application.css`)
+
+| Token | Use |
+|---|---|
+| `ink` | Text, main buttons, the dark summary panel |
+| `ink-soft` | Secondary text |
+| `paper` / `surface` / `line` | Panels, the page behind them, rules |
+| `sun` / `sun-soft` | The brand. Landing page, the one button that moves a job on, the current tab |
+| `duplicate` | Invoices, like the yellow copy on a paper pad |
+| `stamp` | Overdue, declined, errors and the accepted stamp |
+| `paid` | Paid, only |
+
+Yellow is a background, never a text colour on white: it fails contrast.
+
+## Type
+
+- **Bricolage Grotesque**, heavy and tight: headings and large amounts.
+- **IBM Plex Sans**: everything you read. Figures are equal width so columns line up.
+
+## Parts
+
+- Buttons: `.btn-sun` for the step that moves a job on (one per screen), `.btn-primary`, `.btn-quiet`, `.btn-danger`.
+- `.panel` holds forms and lists. `.sheet` is a document: square corners and a tear-off edge.
+- `.row` is one record in a list. On wide screens invoices line up as a table.
+- `.tag-*` shows a status in words, never by colour alone.
+- `.notice` confirms or warns. `.callout` asks for the next step.
+- `.app-nav` is a tab bar on phones and a sidebar from 1024px.
+- Icons are [Lucide](https://lucide.dev) (ISC licence), inlined by the `icon` helper. Words always sit beside them.
+
+## Motion and 3D
+
+3D appears on the landing page and when a customer accepts. Working screens stay flat and quick. With reduced motion, still pictures replace it.

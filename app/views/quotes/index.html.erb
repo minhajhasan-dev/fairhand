@@ -1,26 +1,15 @@
 <% content_for :title, "Quotes" %>
-<div class="mb-4 flex items-center justify-between gap-3">
+<div class="mb-5 flex items-center justify-between gap-3">
   <h1>Quotes</h1>
-  <%= link_to "New quote", new_quote_path, class: "btn btn-primary" %>
+  <%= link_to new_quote_path, class: "btn btn-sun" do %><%= icon "plus" %>New quote<% end %>
 </div>
 
 <% if @quotes.any? %>
-  <ul class="sheet ruled">
+  <ul class="panel ruled py-1! sm:py-2!">
     <% @quotes.each do |quote| %>
-      <li>
-        <%= link_to quote, class: "flex items-start justify-between gap-3 py-3 no-underline" do %>
-          <span class="min-w-0">
-            <span class="block font-semibold"><%= quote.title %></span>
-            <span class="hint block"><%= quote.reference %> for <%= quote.customer.name %></span>
-          </span>
-          <span class="shrink-0 text-right">
-            <span class="block font-semibold"><%= money quote.totals.total, quote.currency %></span>
-            <%= render "status", quote: quote %>
-          </span>
-        <% end %>
-      </li>
+      <li><%= render "row", quote: quote %></li>
     <% end %>
   </ul>
 <% else %>
-  <p class="sheet">No quotes yet. Write your first one.</p>
+  <%= render "shared/empty", icon_name: "file-text", heading: "No quotes yet", body: "Write your first one. It takes a minute on a phone.", action: [ "New quote", new_quote_path ] %>
 <% end %>

@@ -1,4 +1,4 @@
-<%= form_with model: customer, class: "sheet space-y-4" do |f| %>
+<%= form_with model: customer, class: "panel space-y-4" do |f| %>
   <% if customer.errors[:base].any? %><p role="alert" class="font-semibold text-stamp"><%= customer.errors[:base].to_sentence %></p><% end %>
   <%= field f, :name, maxlength: 80, required: true, autocomplete: "off" %>
   <%= field f, :phone, as: :telephone_field, maxlength: 30, autocomplete: "off", hint: "To send the quote by message. Optional." %>

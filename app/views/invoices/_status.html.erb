@@ -1,2 +1,2 @@
-<% label, colour = { "paid" => [ "Paid", "text-ink" ], "due" => [ "Due", "text-carbon" ], "overdue" => [ "Overdue", "text-stamp" ] }.fetch(invoice.status) %>
-<span class="tag <%= colour %>"><%= label %></span>
+<% label, style = { "paid" => [ "Paid", "tag-paid" ], "due" => [ "Due", "tag-due" ], "overdue" => [ "Overdue", "tag-bad" ] }.fetch(invoice.status) %>
+<span class="tag <%= style %>"><%= label %></span>

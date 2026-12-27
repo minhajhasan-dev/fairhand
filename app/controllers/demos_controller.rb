@@ -4,7 +4,7 @@ class DemosController < ApplicationController
 
   def create
     remember(current_business || DemoWorkspace.create!)
-    redirect_to quotes_path, notice: "Your demo is ready. Everything in it is made up."
+    redirect_to overview_path, notice: "Your demo is ready. Everything in it is made up."
   end
 
   def destroy

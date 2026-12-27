@@ -1,7 +1,8 @@
+<div class="lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-6">
 <%= form_with model: quote, data: { controller: "quote-lines", action: "input->quote-lines#total change->quote-lines#total",
-      quote_lines_symbol_value: Money::SYMBOLS.fetch(quote.currency || current_business.currency) } do |f| %>
+      quote_lines_symbol_value: Money::SYMBOLS.fetch(quote.currency || current_business.currency), quote_lines_tax_name_value: quote.tax_name || current_business.tax_name } do |f| %>
   <%= f.hidden_field :lock_version %>
-  <div class="sheet space-y-4">
+  <div class="panel space-y-4">
     <% if quote.errors.any? %>
       <p role="alert" class="font-semibold text-stamp"><%= quote.errors[:base].presence&.to_sentence || "Check the fields marked below." %></p>
     <% end %>
@@ -32,8 +33,18 @@
     <%= field f, :notes, as: :text_area, rows: 3, maxlength: 1000, label: "Notes for your customer" %>
   </div>
 
-  <div class="sticky bottom-0 -mx-3 mt-3 flex items-center justify-between gap-3 border-t-2 border-ink bg-paper px-4 py-3 sm:mx-0">
+  <div class="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 -mx-4 mt-3 flex items-center justify-between gap-3 border-t-2 border-ink bg-paper px-4 py-3 sm:mx-0 sm:rounded-panel sm:border-2 lg:bottom-4">
     <p>Total<span class="block font-display text-2xl font-bold" data-quote-lines-target="total" aria-live="polite"><%= money quote.totals.total, quote.currency || current_business.currency if quote.line_items.all? { |l| l.quantity && l.unit_price } %></span></p>
-    <%= f.submit "Save quote", class: "btn btn-primary" %>
+    <%= f.submit "Save quote", class: "btn btn-sun" %>
   </div>
 <% end %>
+
+<%# A sighted aid on wide screens. The total below the form is what is announced. %>
+<aside id="preview" aria-hidden="true" class="sheet sticky top-6 hidden lg:block">
+  <p class="font-display text-lg font-bold"><%= current_business.name %></p>
+  <p class="hint">For <span data-preview="customer"></span></p>
+  <h2 class="mt-4 break-words text-xl" data-preview="title"></h2>
+  <ul class="ruled mt-2 border-y border-line text-sm" data-preview="lines"></ul>
+  <dl class="mt-3 space-y-1" data-preview="totals"></dl>
+</aside>
+</div>

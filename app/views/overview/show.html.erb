@@ -1,0 +1,61 @@
+<% content_for :title, "Overview" %>
+<% content_for :width, "max-w-5xl" %>
+
+<div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1>Overview</h1>
+    <p class="hint mt-2"><%= current_business.name %>, <%= day current_business.today %></p>
+  </div>
+  <%= link_to new_quote_path, class: "btn btn-sun w-full sm:w-auto" do %><%= icon "plus" %>New quote<% end %>
+</div>
+
+<section aria-label="Money" class="grid gap-3 sm:grid-cols-[1.4fr_1fr_1fr]">
+  <%= link_to invoices_path, class: "rounded-panel bg-ink p-5 text-white no-underline sm:p-6" do %>
+    <span class="block text-sm font-semibold">Owed to you</span>
+    <span class="mt-1 block font-display text-4xl font-extrabold text-sun sm:text-5xl"><%= totals_by_currency @unpaid %></span>
+    <span class="mt-1 block text-sm"><%= pluralize @unpaid.size, "unpaid invoice" %></span>
+  <% end %>
+  <%= link_to invoices_path, class: "panel block no-underline" do %>
+    <span class="block text-sm font-semibold">Overdue</span>
+    <span class="mt-1 block font-display text-3xl font-extrabold <%= "text-stamp" if @overdue.any? %>"><%= totals_by_currency @overdue %></span>
+    <span class="hint mt-1 block"><%= @overdue.any? ? pluralize(@overdue.size, "invoice") : "Nothing is late" %></span>
+  <% end %>
+  <%= link_to quotes_path, class: "panel block no-underline" do %>
+    <span class="block text-sm font-semibold">Waiting for a yes</span>
+    <span class="mt-1 block font-display text-3xl font-extrabold"><%= totals_by_currency @waiting %></span>
+    <span class="hint mt-1 block"><%= pluralize @waiting.size, "quote" %></span>
+  <% end %>
+</section>
+
+<div class="mt-6 grid items-start gap-6 lg:grid-cols-2">
+  <section class="panel" aria-labelledby="chase">
+    <h2 id="chase">To chase</h2>
+    <% if @overdue.any? %>
+      <ul class="ruled mt-2">
+        <% @overdue.each do |invoice| %>
+          <li>
+            <%= link_to invoice, class: "row" do %>
+              <span class="min-w-0"><span class="row-title block font-semibold"><%= invoice.customer.name %></span><span class="hint block">Due <%= day invoice.due_on %></span></span>
+              <span class="shrink-0 font-semibold"><%= money invoice.totals.total, invoice.currency %></span>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="hint mt-2">No overdue invoices.</p>
+    <% end %>
+  </section>
+
+  <section class="panel" aria-labelledby="open">
+    <h2 id="open">Still open</h2>
+    <% if @waiting.any? || @drafts.any? %>
+      <ul class="ruled mt-2">
+        <% (@waiting + @drafts).each do |quote| %>
+          <li><%= render "quotes/row", quote: quote %></li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="hint mt-2">Every quote has an answer.</p>
+    <% end %>
+  </section>
+</div>

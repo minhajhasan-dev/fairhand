@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <title><%= [ content_for(:title), "Fairhand" ].compact.join(" | ") %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <% description = content_for(:description) || "Write a quote on your phone, send your customer a link, and turn their yes into an invoice. A concept project." %>
     <meta name="description" content="<%= description %>">
     <meta property="og:title" content="<%= content_for(:title) || "Fairhand" %>">
@@ -13,7 +13,7 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#dfe3ec">
+    <meta name="theme-color" content="<%= content_for(:theme_colour) || "#f2f1ec" %>">
     <%= yield :head %>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -25,14 +25,21 @@
     <%= javascript_importmap_tags %>
   </head>
 
+  <% app = current_business && !controller_name.in?(%w[pages public_quotes]) %>
   <body class="min-h-dvh">
-    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-10 focus:bg-paper focus:p-3">Skip to content</a>
-    <%= render "layouts/header" %>
-    <main id="main" class="mx-auto w-full max-w-3xl px-3 py-6 sm:px-6">
-      <%= render "layouts/flash" %>
-      <%= yield %>
-    </main>
-    <footer class="mx-auto max-w-3xl px-4 pb-8 text-sm text-ink-soft sm:px-6">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:bg-paper focus:p-3">Skip to content</a>
+    <%= render "layouts/header", app: app %>
+    <% if content_for?(:full) %>
+      <main id="main"><%= yield :full %></main>
+    <% else %>
+      <div class="<%= "lg:pl-60" if app %>">
+        <main id="main" class="mx-auto w-full px-4 py-5 sm:px-6 lg:py-8 <%= content_for(:width) || "max-w-3xl" %>">
+          <%= render "layouts/flash" %>
+          <%= yield %>
+        </main>
+      </div>
+    <% end %>
+    <footer class="px-4 py-8 text-sm text-ink-soft sm:px-6 <%= app ? "pb-28 lg:pb-8 lg:pl-66" : "mx-auto max-w-3xl" %>">
       <p>Fairhand is a concept project by <a class="underline" href="https://minhajhasan.com">Minhajul Hasan</a>. The businesses and people in it are made up.</p>
       <p class="mt-1"><%= link_to "Privacy", privacy_path, class: "underline" %></p>
     </footer>

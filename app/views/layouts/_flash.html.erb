@@ -1,6 +1,6 @@
 <% if notice %>
-  <p role="status" class="mb-4 border-l-4 border-carbon bg-paper px-4 py-3"><%= notice %></p>
+  <p role="status" class="notice"><%= icon "check" %><span><%= notice %></span></p>
 <% end %>
 <% if alert %>
-  <p role="alert" class="mb-4 border-l-4 border-stamp bg-paper px-4 py-3"><%= alert %></p>
+  <p role="alert" class="notice notice-alert"><%= icon "triangle-alert" %><span><%= alert %></span></p>
 <% end %>

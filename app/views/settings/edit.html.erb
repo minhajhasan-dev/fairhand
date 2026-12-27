@@ -1,7 +1,7 @@
 <% content_for :title, "Settings" %>
 <h1 class="mb-4">Settings</h1>
 
-<%= form_with model: current_business, url: settings_path, method: :patch, class: "sheet space-y-4" do |f| %>
+<%= form_with model: current_business, url: settings_path, method: :patch, class: "panel space-y-4" do |f| %>
   <h2>On your quotes</h2>
   <%= field f, :name, label: "Business name", maxlength: 80, required: true %>
   <%= field f, :address, as: :text_area, rows: 3, maxlength: 300 %>

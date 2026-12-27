@@ -1,20 +1,26 @@
 <% content_for :title, "Customers" %>
-<div class="mb-4 flex items-center justify-between gap-3">
+<div class="mb-5 flex items-center justify-between gap-3">
   <h1>Customers</h1>
-  <%= link_to "Add customer", new_customer_path, class: "btn btn-primary" %>
+  <%= link_to new_customer_path, class: "btn btn-sun" do %><%= icon "plus" %>Add customer<% end %>
 </div>
 
 <% if @customers.any? %>
-  <ul class="sheet ruled">
+  <ul class="panel ruled py-1! sm:py-2!">
     <% @customers.each do |customer| %>
       <li>
-        <%= link_to edit_customer_path(customer), class: "block py-3 no-underline" do %>
-          <span class="block font-semibold"><%= customer.name %></span>
-          <span class="hint block"><%= customer.address.to_s.lines.first&.strip.presence || customer.phone.presence || customer.email %></span>
+        <%= link_to edit_customer_path(customer), class: "row" do %>
+          <span class="flex min-w-0 items-center gap-3">
+            <span aria-hidden="true" class="grid size-11 shrink-0 place-items-center rounded-full bg-sun-soft font-display text-lg font-bold"><%= customer.name.delete_prefix("The ").first %></span>
+            <span class="min-w-0">
+              <span class="row-title block font-semibold"><%= customer.name %></span>
+              <span class="hint block"><%= customer.address.to_s.lines.first&.strip.presence || customer.phone.presence || customer.email %></span>
+            </span>
+          </span>
+          <%= icon "chevron-right", class: "size-5 shrink-0 text-ink-soft" %>
         <% end %>
       </li>
     <% end %>
   </ul>
 <% else %>
-  <p class="sheet">No customers yet. Add the person you are quoting.</p>
+  <%= render "shared/empty", icon_name: "users", heading: "No customers yet", body: "Add the person you are quoting.", action: [ "Add customer", new_customer_path ] %>
 <% end %>

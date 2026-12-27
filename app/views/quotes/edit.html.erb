@@ -1,4 +1,5 @@
 <% content_for :title, "Edit #{@quote.reference}" %>
-<h1 class="mb-4">Edit <%= @quote.reference %></h1>
+<% content_for :width, "max-w-5xl" %>
+<h1 class="mb-5">Edit <%= @quote.reference %></h1>
 <% if @quote.sent? %><p class="mb-3">Your customer has this link. They will see your changes.</p><% end %>
 <%= render "form", quote: @quote %>

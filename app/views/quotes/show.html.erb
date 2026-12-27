@@ -5,10 +5,10 @@
 </div>
 
 <% if @quote.draft? %>
-  <%= button_to "Send to customer", deliver_quote_path(@quote), class: "btn btn-primary w-full", form_class: "mb-4" %>
+  <%= button_to "Send to customer", deliver_quote_path(@quote), class: "btn btn-sun w-full", form_class: "mb-4" %>
 <% elsif @quote.sent? && !@quote.expired? %>
   <% url = public_quote_url(@quote.public_token) %>
-  <div class="mb-4 border-l-4 border-carbon bg-paper px-4 py-3" data-controller="share" data-share-url-value="<%= url %>" data-share-title-value="Quote <%= @quote.reference %> from <%= current_business.name %>">
+  <div class="callout mb-4" data-controller="share" data-share-url-value="<%= url %>" data-share-title-value="Quote <%= @quote.reference %> from <%= current_business.name %>">
     <label for="link" class="label">Link for <%= @quote.customer.name %></label>
     <input id="link" class="input mt-1" readonly value="<%= url %>" data-share-target="field" data-action="focus->share#select">
     <div class="mt-2 flex flex-wrap gap-2">

@@ -2,6 +2,7 @@ Rails.application.routes.draw do
   root "pages#home"
   get "privacy", to: "pages#privacy"
 
+  get "overview", to: "overview#show"
   resource :demo, only: %i[create destroy]
   resources :quotes do
     post :duplicate, on: :member

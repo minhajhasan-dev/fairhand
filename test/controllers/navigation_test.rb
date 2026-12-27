@@ -6,7 +6,7 @@ class NavigationTest < ActionDispatch::IntegrationTest
     get quotes_path
     links = css_select("nav a").map { |link| link["href"] }
 
-    assert_equal 4, links.size
+    assert_equal 5, links.size
     links.each do |href|
       get href
       assert_response :success, href

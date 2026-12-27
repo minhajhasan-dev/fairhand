@@ -1,5 +1,5 @@
-<% label, colour = if quote.expired? then [ "Out of date", "text-stamp" ]
-   else { "draft" => [ "Draft", "text-ink-soft" ], "sent" => [ "Waiting", "text-carbon" ],
-          "accepted" => [ "Accepted", "text-ink" ], "declined" => [ "Declined", "text-stamp" ] }.fetch(quote.status)
+<% label, style = if quote.expired? then [ "Out of date", "tag-bad" ]
+   else { "draft" => [ "Draft", "tag-draft" ], "sent" => [ "Waiting", "tag-waiting" ],
+          "accepted" => [ "Accepted", "tag-done" ], "declined" => [ "Declined", "tag-bad" ] }.fetch(quote.status)
    end %>
-<span class="tag <%= colour %>"><%= label %></span>
+<span class="tag <%= style %>"><%= label %></span>

@@ -2,7 +2,7 @@
 <% rates = (current_business.tax_rates | [ line.tax_rate ].compact) %>
 <fieldset class="py-4" data-quote-lines-target="line">
   <legend class="sr-only">Line</legend>
-  <%= field f, :description, maxlength: 200, placeholder: "Replace kitchen mixer tap" %>
+  <%= field f, :description, maxlength: 200, placeholder: "Replace kitchen mixer tap", data: { field: "description" } %>
   <div class="mt-2 grid grid-cols-[4.5rem_1fr_6rem] gap-2">
     <%= field f, :quantity_text, label: "Qty", inputmode: "decimal", data: { field: "quantity" } %>
     <%= field f, :price_text, label: "Price each", inputmode: "decimal", data: { field: "price" } %>

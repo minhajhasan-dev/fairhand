@@ -4,6 +4,13 @@ module ApplicationHelper
   end
 
   # Month as a word, because 09/01 means different days in the US and UK.
+  # Records keep the currency they were written in, so totals are split by it.
+  def totals_by_currency(records)
+    return money(0) if records.empty?
+
+    records.group_by(&:currency).map { |currency, list| money(list.sum { |record| record.totals.total }, currency) }.join(" and ")
+  end
+
   def day(date)
     date.strftime("%-d %B %Y")
   end
@@ -13,10 +20,12 @@ module ApplicationHelper
     "#{day(local)}, #{local.strftime(business.clock_24h ? "%H:%M" : "%-l:%M %P")}"
   end
 
-  def nav_link(text, path)
-    current = request.path.start_with?(path)
-    link_to text, path, class: "flex min-h-11 items-center border-b-4 px-1 no-underline #{current ? "border-carbon font-semibold" : "border-transparent"}",
-      aria: { current: ("page" if current) }
+  def nav_link(text, path, icon_name)
+    section = path.split("/")[1]
+    current = request.path.split("/")[1] == section
+    link_to path, aria: { current: ("page" if current) } do
+      safe_join([ icon(icon_name), tag.span(text) ])
+    end
   end
 
   # An input with its label and its error, tied together for screen readers.

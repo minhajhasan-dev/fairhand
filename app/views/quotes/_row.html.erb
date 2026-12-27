@@ -1,0 +1,10 @@
+<%= link_to quote, class: "row" do %>
+  <span class="min-w-0">
+    <span class="row-title block font-semibold"><%= quote.title %></span>
+    <span class="hint block"><%= quote.reference %> for <%= quote.customer.name %></span>
+  </span>
+  <span class="shrink-0 text-right">
+    <span class="block font-semibold"><%= money quote.totals.total, quote.currency %></span>
+    <%= render "quotes/status", quote: quote %>
+  </span>
+<% end %>
