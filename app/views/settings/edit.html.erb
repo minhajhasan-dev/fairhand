@@ -1,0 +1,38 @@
+<% content_for :title, "Settings" %>
+<h1 class="mb-4">Settings</h1>
+
+<%= form_with model: current_business, url: settings_path, method: :patch, class: "sheet space-y-4" do |f| %>
+  <h2>On your quotes</h2>
+  <%= field f, :name, label: "Business name", maxlength: 80, required: true %>
+  <%= field f, :address, as: :text_area, rows: 3, maxlength: 300 %>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <%= field f, :phone, as: :telephone_field, maxlength: 30, hint: "Written the way your customers dial it." %>
+    <%= field f, :email, as: :email_field, maxlength: 120 %>
+  </div>
+
+  <h2 class="pt-2">Money and tax</h2>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div class="field">
+      <%= f.label :currency %>
+      <%= f.select :currency, Money::SYMBOLS.keys, {}, class: "input" %>
+    </div>
+    <%= field f, :tax_name, label: "Tax name", hint: "Such as VAT, GST or Sales tax.", maxlength: 12 %>
+    <%= field f, :tax_rates_text, label: "Tax rates (%)", hint: "The first one is used on new lines." %>
+    <%= field f, :tax_number, label: "Tax number", maxlength: 30 %>
+    <%= field f, :payment_days, as: :number_field, label: "Days to pay an invoice", min: 0, max: 90 %>
+  </div>
+
+  <h2 class="pt-2">Where you work</h2>
+  <div class="field">
+    <%= f.label :time_zone %>
+    <%= f.select :time_zone, Business::TIME_ZONES.map { |zone| [ zone.tr("_", " "), zone ] }, {}, class: "input" %>
+  </div>
+  <label class="flex min-h-11 items-center gap-3"><%= f.check_box :clock_24h, class: "size-5" %> Show times on a 24-hour clock</label>
+
+  <%= f.submit "Save settings", class: "btn btn-primary w-full sm:w-auto" %>
+<% end %>
+
+<div class="mt-6">
+  <p class="hint mb-2">Finished trying it? This deletes your demo and everything in it.</p>
+  <%= button_to "Delete my demo", demo_path, method: :delete, class: "btn btn-danger", form: { data: { turbo_confirm: "Delete your demo and everything in it?" } } %>
+</div>

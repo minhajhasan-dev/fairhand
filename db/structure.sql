@@ -27,12 +27,61 @@ CREATE TABLE public.ar_internal_metadata (
 
 
 --
+-- Name: businesses; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.businesses (
+    id bigint NOT NULL,
+    demo_token character varying NOT NULL,
+    name character varying NOT NULL,
+    address text,
+    phone character varying,
+    email character varying,
+    tax_number character varying,
+    currency character varying DEFAULT 'GBP'::character varying NOT NULL,
+    time_zone character varying DEFAULT 'Europe/London'::character varying NOT NULL,
+    tax_name character varying DEFAULT 'VAT'::character varying NOT NULL,
+    tax_rates integer[] DEFAULT '{2000,500,0}'::integer[] NOT NULL,
+    clock_24h boolean DEFAULT true NOT NULL,
+    payment_days integer DEFAULT 14 NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: businesses_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.businesses_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: businesses_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.businesses_id_seq OWNED BY public.businesses.id;
+
+
+--
 -- Name: schema_migrations; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.schema_migrations (
     version character varying NOT NULL
 );
+
+
+--
+-- Name: businesses id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.businesses ALTER COLUMN id SET DEFAULT nextval('public.businesses_id_seq'::regclass);
 
 
 --
@@ -44,6 +93,14 @@ ALTER TABLE ONLY public.ar_internal_metadata
 
 
 --
+-- Name: businesses businesses_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.businesses
+    ADD CONSTRAINT businesses_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: schema_migrations schema_migrations_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -52,10 +109,25 @@ ALTER TABLE ONLY public.schema_migrations
 
 
 --
+-- Name: index_businesses_on_demo_token; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_businesses_on_demo_token ON public.businesses USING btree (demo_token);
+
+
+--
+-- Name: index_businesses_on_updated_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_businesses_on_updated_at ON public.businesses USING btree (updated_at);
+
+
+--
 -- PostgreSQL database dump complete
 --
 
 SET search_path TO "$user", public;
 
-
+INSERT INTO "schema_migrations" (version) VALUES
+('20261227171839');
 
