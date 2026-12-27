@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Runs everything GitHub checks, so a failing change is caught before it is pushed.
+set -e
+cd "$(git rev-parse --show-toplevel)"
+
+# Git tools often start with a bare PATH, so find Ruby and PostgreSQL here.
+if [ -s "$HOME/.rvm/scripts/rvm" ]; then
+  source "$HOME/.rvm/scripts/rvm"
+  rvm use "$(cat .ruby-version)" >/dev/null
+fi
+if command -v brew >/dev/null; then
+  PATH="$(brew --prefix postgresql@17)/bin:$PATH"
+fi
+
+bin/ci

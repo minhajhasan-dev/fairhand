@@ -57,3 +57,9 @@ end
 gem "prawn"
 gem "prawn-table"
 gem "matrix" # Prawn needs it and Ruby no longer ships it by default
+
+group :test do
+  # Drives a real browser through the main flow
+  gem "capybara"
+  gem "selenium-webdriver"
+end
