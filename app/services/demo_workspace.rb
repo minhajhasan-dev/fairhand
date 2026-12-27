@@ -9,7 +9,7 @@ module DemoWorkspace
       email: "hello@calderplumbing.example",
       tax_number: "GB 000 0000 00"
     )
-    add_customers(business)
+    add_quotes(business, add_customers(business))
     business
   end
 
@@ -19,6 +19,24 @@ module DemoWorkspace
       [ "Tom and Ellie Brearley", "22 Church Terrace, Mytholmroyd", "01632 960882" ],
       [ "The Old Chapel Café", "3 Market Street, Todmorden", "01632 960145" ]
     ].map { |name, address, phone| business.customers.create!(name:, address:, phone:) }
+  end
+
+  def self.add_quotes(business, (shah, brearley, cafe))
+    quote(business, shah, "Kitchen tap and hall radiator",
+      [ "Supply and fit a kitchen mixer tap", 1, 186_00 ], [ "Move the hallway radiator", 1, 240_00 ])
+    quote(business, brearley, "Boiler service and two valves",
+      [ "Annual boiler service", 1, 95_00 ], [ "Thermostatic radiator valve, fitted", 2, 48_50 ])
+    quote(business, cafe, "New sink for the café kitchen",
+      [ "Stainless double sink", 1, 312_00 ], [ "Labour, per hour", BigDecimal("4.5"), 46_00 ])
+  end
+
+  def self.quote(business, customer, title, *lines)
+    business.quotes.new(customer:, title:, valid_until: business.today + Quote::VALID_FOR).tap do |quote|
+      lines.each do |description, quantity, unit_price|
+        quote.line_items.build(description:, quantity:, unit_price:, tax_rate: business.tax_rates.first)
+      end
+      quote.save!
+    end
   end
 
   def self.remove(business)

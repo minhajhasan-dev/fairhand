@@ -1,0 +1,21 @@
+<% line = f.object %>
+<% rates = (current_business.tax_rates | [ line.tax_rate ].compact) %>
+<fieldset class="py-4" data-quote-lines-target="line">
+  <legend class="sr-only">Line</legend>
+  <%= field f, :description, maxlength: 200, placeholder: "Replace kitchen mixer tap" %>
+  <div class="mt-2 grid grid-cols-[4.5rem_1fr_6rem] gap-2">
+    <%= field f, :quantity_text, label: "Qty", inputmode: "decimal", data: { field: "quantity" } %>
+    <%= field f, :price_text, label: "Price each", inputmode: "decimal", data: { field: "price" } %>
+    <div class="field">
+      <%= f.label :tax_rate, current_business.tax_name %>
+      <%= f.select :tax_rate, rates.map { |rate| [ "#{Business.percent(rate)}%", rate ] }, {}, class: "input", data: { field: "rate" } %>
+    </div>
+  </div>
+  <% if line.errors.any? %>
+    <% line.errors.reject { |error| %i[description quantity_text price_text].include?(error.attribute) }.each do |error| %>
+      <p class="mt-1 text-sm font-semibold text-stamp"><%= error.full_message.sub("Unit price", "Price").sub("Quantity", "Qty") %></p>
+    <% end %>
+  <% end %>
+  <%= f.hidden_field :_destroy, data: { field: "destroy" } %>
+  <button type="button" class="link mt-2 min-h-11 cursor-pointer" data-action="quote-lines#remove">Remove line</button>
+</fieldset>

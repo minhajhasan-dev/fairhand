@@ -3,6 +3,9 @@ Rails.application.routes.draw do
   get "privacy", to: "pages#privacy"
 
   resource :demo, only: %i[create destroy]
+  resources :quotes do
+    post :duplicate, on: :member
+  end
   resources :customers, only: %i[index new create edit update]
   resource :settings, only: %i[edit update]
 

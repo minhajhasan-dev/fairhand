@@ -1,0 +1,39 @@
+<%= form_with model: quote, data: { controller: "quote-lines", action: "input->quote-lines#total change->quote-lines#total",
+      quote_lines_symbol_value: Money::SYMBOLS.fetch(quote.currency || current_business.currency) } do |f| %>
+  <%= f.hidden_field :lock_version %>
+  <div class="sheet space-y-4">
+    <% if quote.errors.any? %>
+      <p role="alert" class="font-semibold text-stamp"><%= quote.errors[:base].presence&.to_sentence || "Check the fields marked below." %></p>
+    <% end %>
+
+    <div class="field">
+      <%= f.label :customer_id, "Customer" %>
+      <%= f.collection_select :customer_id, current_business.customers.order(:name), :id, :name, { prompt: "Choose a customer" }, class: "input", required: true %>
+      <%= link_to "Add a new customer", new_customer_path, class: "link self-start text-sm" %>
+    </div>
+    <%= field f, :title, label: "Job", maxlength: 100, required: true, placeholder: "Kitchen tap and radiator" %>
+
+    <div>
+      <h2>Lines</h2>
+      <div class="ruled" data-quote-lines-target="list">
+        <%= f.fields_for :line_items do |line| %>
+          <%= render "line_fields", f: line %>
+        <% end %>
+      </div>
+      <template data-quote-lines-target="template">
+        <%= f.fields_for :line_items, LineItem.new(quantity: 1, tax_rate: current_business.tax_rates.first), child_index: "NEW" do |line| %>
+          <%= render "line_fields", f: line %>
+        <% end %>
+      </template>
+      <button type="button" class="btn btn-quiet w-full" data-action="quote-lines#add">Add line</button>
+    </div>
+
+    <%= field f, :valid_until, as: :date_field, label: "Valid until" %>
+    <%= field f, :notes, as: :text_area, rows: 3, maxlength: 1000, label: "Notes for your customer" %>
+  </div>
+
+  <div class="sticky bottom-0 -mx-3 mt-3 flex items-center justify-between gap-3 border-t-2 border-ink bg-paper px-4 py-3 sm:mx-0">
+    <p>Total<span class="block font-display text-2xl font-bold" data-quote-lines-target="total" aria-live="polite"><%= money quote.totals.total, quote.currency || current_business.currency if quote.line_items.all? { |l| l.quantity && l.unit_price } %></span></p>
+    <%= f.submit "Save quote", class: "btn btn-primary" %>
+  </div>
+<% end %>
