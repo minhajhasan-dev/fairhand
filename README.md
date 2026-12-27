@@ -8,6 +8,8 @@ Quotes and invoices for tradespeople. A plumber writes a quote on a phone, the c
 
 ## What it does
 
+- A landing page that tells the story in 3D: plumbing parts become priced lines, a stamp lands, a yellow copy peels away as the invoice.
+- An overview of what is owed, overdue and waiting.
 - Customers, quotes with line items, and totals that update as you type.
 - A public page for each sent quote, where the customer accepts or declines with no account.
 - An invoice raised the moment a quote is accepted, shown as due, overdue or paid.
@@ -19,7 +21,7 @@ Left out on purpose: taking payments, bank connections, full accounting and send
 
 ## Stack
 
-Ruby 3.4.13, Rails 8.1, PostgreSQL, Hotwire, Tailwind CSS, Prawn for PDFs.
+Ruby 3.4.13, Rails 8.1, PostgreSQL, Hotwire, Tailwind CSS, Three.js, Prawn for PDFs.
 
 ## Run it
 
@@ -40,7 +42,13 @@ bin/ci      # everything GitHub checks: style, security scans, tests
 - **The customer accepts what they saw.** The form carries the quote's version. If the owner edited it meanwhile, the customer is asked to read it again.
 - **Two taps make one invoice.** Accepting locks the quote row, and a unique index allows one invoice per quote.
 - **No account for the demo.** A signed cookie points at the visitor's own business. A real product would need sign-in.
+- **3D that stays out of the way.** Still pictures show first and the scene loads after the page. With reduced motion it is never downloaded. All models are built in code (`app/javascript/scene`).
 - **No job worker.** Old demos are removed when new ones start, so the app runs as one small process.
+
+## Changing the 3D
+
+- `tools/three/build.sh` rebuilds the trimmed Three.js file after adding an import to `tools/three/entry.js`.
+- `tools/render-stills.mjs` renders the still pictures again after the scene changes.
 
 ## Deploying
 
@@ -50,4 +58,6 @@ See [docs/deploy.md](docs/deploy.md).
 
 - [Bricolage Grotesque](https://github.com/ateliertriay/bricolage), SIL Open Font License, via Fontsource.
 - [IBM Plex Sans](https://github.com/IBM/plex), SIL Open Font License.
-- The icon, social image and screenshots are made for this project.
+- [Lucide](https://lucide.dev) icons, ISC licence.
+- [Three.js](https://threejs.org), MIT licence.
+- The icon, 3D models, still pictures, social image and screenshots are made for this project.

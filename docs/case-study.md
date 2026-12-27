@@ -8,7 +8,7 @@ A small trade business often writes quotes in the evening, on paper or in a word
 
 ## What I built
 
-A quote written on a phone, sent as a link, accepted with a name, and turned into an invoice without retyping. It works like the duplicate quote pad tradespeople already know: a white quote, and a yellow copy that is the invoice.
+A quote written on a phone, sent as a link, accepted with a name, and turned into an invoice without retyping. It works like the duplicate quote pad tradespeople already know: a white quote, and a yellow copy that is the invoice. The landing page shows that in 3D, with each plumbing part turning into a priced line.
 
 ## One hard decision
 
