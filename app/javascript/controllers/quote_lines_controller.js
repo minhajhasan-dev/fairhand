@@ -11,7 +11,8 @@ export default class extends Controller {
   }
 
   add() {
-    const html = this.templateTarget.innerHTML.replaceAll("NEW", `new${Date.now()}`)
+    // Digits only: Rails drops nested rows under any other key.
+    const html = this.templateTarget.innerHTML.replaceAll("NEW", Date.now())
     this.listTarget.insertAdjacentHTML("beforeend", html)
     this.listTarget.lastElementChild.querySelector("input").focus()
     this.total()

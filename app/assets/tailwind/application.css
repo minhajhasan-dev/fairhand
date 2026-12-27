@@ -59,6 +59,7 @@
   .hint { @apply text-sm text-ink-soft; }
   .input {
     @apply min-h-11 w-full min-w-0 rounded-sm border border-ink-soft/50 bg-white px-3 py-2 text-base;
+    scroll-margin-bottom: 7rem; /* stays clear of the total bar */
   }
   .input[aria-invalid="true"] { @apply border-2 border-stamp; }
 
