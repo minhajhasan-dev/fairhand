@@ -15,8 +15,7 @@ const page = await browser.newPage()
 await page.goto(base, { waitUntil: "networkidle0" })
 
 const shots = [
-  ["first-wide", 1440, 900, 1, 0, "story"],
-  ["first-tall", 390, 844, 2, 0, "story"],
+  ["poster", 300, 510, 2, 0, "poster"],
   ["step-1", 450, 450, 2, 0, "centre"],
   ["step-2", 450, 450, 2, 1, "centre"],
   ["step-3", 450, 450, 2, 2, "centre"],
@@ -26,14 +25,12 @@ const shots = [
 for (const [name, width, height, ratio, progress, framing] of shots) {
   await page.setViewport({ width, height, deviceScaleFactor: ratio })
   const url = await page.evaluate(async (width, height, progress, framing) => {
-    const { createScene, measure } = await import("scene/quote_scene")
+    const { createScene } = await import("scene/quote_scene")
     const data = JSON.parse(document.querySelector("[data-controller=story]").dataset.storyDataValue)
     const canvas = document.createElement("canvas")
     canvas.style.cssText = `position:fixed;left:0;top:0;width:${width}px;height:${height}px`
     document.body.append(canvas)
-    // The tall picture leaves the same room for the headline as the live scene.
-    const safe = measure([...document.querySelectorAll(".chapter")])
-    const scene = await createScene(canvas, data, { framing, safe })
+    const scene = await createScene(canvas, data, { framing })
     scene.set(progress)
     const url = canvas.toDataURL("image/webp", 0.86)
     scene.dispose()

@@ -120,19 +120,21 @@
 
 /* The landing page: a fixed 3D stage with the story scrolling over it. */
 @layer components {
-  .story { @apply relative isolate bg-ink; }
+  .story { @apply relative isolate bg-ink; overflow-x: clip; }
   .story :focus-visible, .on-dark :focus-visible { outline-color: #fff; box-shadow: none; }
   .chapter > div :focus-visible { outline-color: var(--color-ink); }
   .stage { @apply sticky top-0 -z-10 h-svh w-full overflow-hidden; }
   /* A soft pool of light behind the object, so the navy has some depth. */
   .stage { background: radial-gradient(60% 50% at 50% 70%, rgb(70 110 190 / 0.35), transparent 70%); }
   @media (min-aspect-ratio: 21/20) { .stage { background-position: 0 0; background-image: radial-gradient(45% 65% at 71% 50%, rgb(70 110 190 / 0.35), transparent 70%); } }
-  .stage canvas, .stage picture, .stage picture img { @apply absolute inset-0 h-full w-full object-cover; }
-  .stage picture img { object-position: center bottom; }
-  .stage canvas { opacity: 0; transition: opacity 600ms; touch-action: pan-y; cursor: grab; }
+  .stage canvas { @apply absolute inset-0 h-full w-full; opacity: 0; touch-action: pan-y; cursor: grab; }
   .stage canvas:active { cursor: grabbing; }
+  /* No cross-fade: the picture and the canvas must never show at once. */
   [data-scene-state="ready"] .stage canvas { opacity: 1; }
-  [data-scene-state="ready"] .stage picture { visibility: hidden; transition: visibility 0s 600ms; }
+  [data-scene-state="ready"] .poster { visibility: hidden; }
+  /* The box the camera fits the phone into; see frame() in quote_scene.js. */
+  .poster { display: block; position: relative; pointer-events: none; }
+  .poster img { position: absolute; top: -7.5%; left: -7.5%; width: 115%; height: 115%; max-width: none; object-fit: contain; }
   .chapters { margin-top: -100svh; pointer-events: none; }
   .chapter { @apply flex min-h-[100svh] flex-col justify-end px-3 pb-6 sm:px-6; }
   .chapter > div { @apply w-full max-w-md rounded-panel bg-paper/95 p-5 shadow-panel sm:p-7; pointer-events: auto; }
@@ -144,6 +146,8 @@
      one place at the bottom and changes as the story moves on. */
   @media (max-aspect-ratio: 21/20) {
     .chapter > div { @apply mx-auto; }
+    /* Below the headline, bleeding off the bottom of the screen. */
+    .poster { flex: 1 1 0; margin: 0.75rem calc(4vw - 0.75rem) calc(-8svh - 1.5rem); }
     .chapter:not(:first-child) > div { @apply bg-paper; }
     .story[data-live] .chapter:not(:first-child) > div {
       position: fixed;
@@ -160,9 +164,14 @@
     .story[data-live] .chapter:first-child > div { opacity: var(--intro, 1); }
   }
 
+  @media (max-aspect-ratio: 21/20) and (width >= 40rem) {
+    .poster { margin-inline: calc(4vw - 1.5rem); }
+  }
+
   /* Wide screens: text on the left, the 3D on the right. */
   @media (min-aspect-ratio: 21/20) {
-    .chapter { @apply justify-center py-6; }
+    .chapter { @apply relative justify-center py-6; }
+    .poster { position: absolute; top: 5svh; left: 47vw; width: 48vw; height: 90svh; }
     .chapter > div { width: min(28rem, 42vw); margin-left: max(0.25rem, 4vw); }
     .chapter h1 { font-size: clamp(2rem, min(5vw, 9vh), 3.75rem); }
     .chapter:first-child { @apply justify-center; }
@@ -184,6 +193,7 @@
   .stage { display: none; }
   .chapters { margin-top: 0; }
   .chapter, .chapter:first-child { @apply min-h-0 justify-start gap-4 py-8; }
+  .poster { display: none; }
   .still { display: block; @apply mx-auto w-full max-w-xl rounded-panel; }
   .chapter > div { width: 100%; @apply mx-auto; }
   .chapter:first-child { padding-top: 5rem; }
@@ -194,6 +204,7 @@
   .stage { display: none; }
   .chapters { margin-top: 0; }
   .chapter, .chapter:first-child { @apply min-h-0 justify-start gap-4 py-8; }
+  .poster { display: none; }
   .still { display: block; @apply mx-auto w-full max-w-xl rounded-panel; }
   .chapter > div { width: 100%; @apply mx-auto; }
   .chapter:first-child { padding-top: 5rem; }

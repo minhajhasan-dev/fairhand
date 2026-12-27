@@ -6,6 +6,7 @@ import { PAGE, SCREEN, drawScreen, drawQuote, drawInvoice } from "scene/document
 
 const W = 3.2
 const H = 4.2
+const DISTANCE = 13
 const clamp = (x) => Math.min(1, Math.max(0, x))
 const ease = (x) => { const t = clamp(x); return t * t * (3 - 2 * t) }
 const between = (p, from, to) => ease((p - from) / (to - from))
@@ -41,7 +42,8 @@ export function measure(chapters) {
   }
 }
 
-// `framing` is "story" for the landing page, where text shares the screen, or "centre".
+// `framing` is "story" for the landing page, where text shares the screen, "centre",
+// or "poster" for the still phone shown while the landing page loads.
 export async function createScene(canvas, data, { framing = "story", safe = { intro: 0, cards: 0 } } = {}) {
   await Promise.all([
     document.fonts.load('800 40px "Bricolage Grotesque"'),
@@ -132,7 +134,7 @@ export async function createScene(canvas, data, { framing = "story", safe = { in
       const from = Math.min(top, bottom - least * height)
       return [(from + bottom) / 2 / height, (bottom - from) / height]
     }
-    const [y0, h0] = area(safe.intro + 12, height * 1.08, 0.36)
+    const [y0, h0] = area(safe.intro + 12, height * 1.08, 0.25)
     const [y1, h1] = area(16, height - safe.cards - 16, 0.4)
     return [mix(y0, y1, later), mix(h0, h1, later)]
   }
@@ -146,7 +148,10 @@ export async function createScene(canvas, data, { framing = "story", safe = { in
     let cx = 0.5, cy = 0.5, fw = 0.92, fh = 0.92
     let boxW = mix(3, 3.5, later), boxH = mix(5.1, 4.5, later)
 
-    if (framing === "centre") {
+    if (framing === "poster") {
+      // The box plus a margin, so the CSS can lay the picture over the same box.
+      fw = fh = 1 / 1.15
+    } else if (framing === "centre") {
       boxH += out * 1.4
       cy -= out * 0.08
     } else if (split) {
@@ -159,9 +164,11 @@ export async function createScene(canvas, data, { framing = "story", safe = { in
       boxW += out * 1.1
     }
 
-    const tan = Math.tan(T.MathUtils.degToRad(camera.fov / 2))
-    const distance = Math.max(boxH / (2 * tan * fh), boxW / (2 * tan * camera.aspect * fw))
-    camera.position.set(0, 0, distance)
+    // The camera stays put and the lens changes, so the phone keeps the same
+    // perspective on every screen and matches its still picture.
+    const tan = Math.max(boxH / fh, boxW / (camera.aspect * fw)) / (2 * DISTANCE)
+    camera.fov = 2 * T.MathUtils.radToDeg(Math.atan(tan))
+    camera.position.set(0, 0, DISTANCE)
     camera.setViewOffset(width, height, (0.5 - cx) * width, (0.5 - cy) * height, width, height)
   }
 

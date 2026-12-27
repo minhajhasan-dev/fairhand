@@ -2,10 +2,6 @@
 <% content_for :full do %>
   <div class="story" data-controller="story" data-story-data-value="<%= sample_scene.to_json %>">
     <div class="stage" aria-hidden="true">
-      <picture>
-        <source media="(min-aspect-ratio: 21/20)" srcset="<%= image_path "scene/first-wide.webp" %>">
-        <img src="<%= image_path "scene/first-tall.webp" %>" alt="" fetchpriority="high">
-      </picture>
       <canvas data-story-target="canvas"></canvas>
     </div>
 
@@ -19,6 +15,10 @@
             <p class="font-semibold">No account needed.</p>
           </div>
         </div>
+        <%# The phone alone, placed as the 3D will place it, until the 3D is ready. %>
+        <picture class="poster" aria-hidden="true">
+          <img src="<%= image_path "scene/poster.webp" %>" alt="" width="600" height="1020" fetchpriority="high">
+        </picture>
         <%= image_tag "scene/step-1.webp", class: "still", alt: "A phone showing a new quote with four priced lines", loading: "lazy", width: 900, height: 900 %>
       </section>
 

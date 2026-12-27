@@ -61,3 +61,4 @@ See [docs/deploy.md](docs/deploy.md).
 - [Lucide](https://lucide.dev) icons, ISC licence.
 - [Three.js](https://threejs.org), MIT licence.
 - The icon, 3D models, still pictures, social image and screenshots are made for this project.
+- The phone is drawn in code to look like an iPhone 18 Pro Max, using the proportions on [Apple's spec page](https://www.apple.com/iphone-18-pro/specs/). It carries no Apple logo. iPhone is a trademark of Apple Inc., which has no part in this project.
